@@ -33,12 +33,12 @@ def export():
                 body='Online booking and applications are currently unavailable. '
                      'Please contact Tailvic by phone or WhatsApp to speak with the team.')
 
-        for endpoint in ('book', 'careers'):
-            site.view_functions[endpoint] = unavailable
+        site.view_functions['book'] = lambda: render_template('preview_book.html', title='Request grooming | Tailvic')
+        site.view_functions['careers'] = unavailable
         site.view_functions['account'] = lambda: render_template('preview_login.html', title='Sign in | Tailvic')
         site.view_functions['admin'] = lambda: render_template('preview_dashboard.html', title='Studio | Tailvic', demo_role='admin')
         site.add_url_rule('/account/dashboard/', 'preview_customer', lambda: render_template(
-            'preview_dashboard.html', title='Your care corner | Tailvic', demo_role='customer'))
+            'customer_dashboard.html', title='Your care corner | Tailvic'))
         client = site.test_client()
         sitemap = ElementTree.fromstring(client.get('/sitemap.xml').data)
         paths = {'/'}
@@ -59,8 +59,12 @@ def export():
             html = html.replace('</head>', '<meta name="tailvic-preview" content="true">'
                                 '<meta name="robots" content="noindex,nofollow">'
                                 '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
-            if '<form' in html.lower() and not (path=='/account/' and html.lower().count('<form')==1 and 'data-demo-login' in html):
-                raise RuntimeError(f'A live form must not be published in preview: {path}')
+            if '<form' in html.lower():
+                forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
+                if path not in ('/account/', '/account/dashboard/', '/book/') or any(
+                    'data-supabase-form' not in attrs.lower() for attrs in forms
+                ):
+                    raise RuntimeError(f'An unapproved live form must not be published: {path}')
             target = output / path.strip('/') / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding='utf-8')

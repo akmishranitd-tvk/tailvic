@@ -17,7 +17,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       TAILVIC_STATIC_EXPORT: "1"
     steps:
@@ -30,15 +30,27 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Run Supabase migrations and row-level security tests
+        run: |
+          supabase start
+          supabase test db
+          supabase stop
       - name: Run application and site checks
         run: python -m unittest discover -s tests -v
       - name: Build the publishable site
         run: python scripts/export_preview.py
-      - name: Set up Node.js for deployment
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Set up Node.js for browser checks
         uses: actions/setup-node@v6
         with:
           node-version: "24"
+      - name: Check customer browser JavaScript
+        run: |
+          node --check static/customer-app.js
+          node --check static/supabase-config.js
       - name: Install Vercel CLI
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |

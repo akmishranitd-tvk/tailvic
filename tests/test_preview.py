@@ -43,25 +43,39 @@ class PreviewTests(unittest.TestCase):
                 target = self.public / path.lstrip('/') if path.startswith('/') else page.parent / path
                 self.assertTrue(target.is_file() or (target / 'index.html').is_file(), f'{page}: missing {link}')
 
-    def test_only_dummy_login_form_is_published(self):
+    def test_only_approved_supabase_forms_are_published(self):
+        allowed = {
+            self.public / 'account' / 'index.html': 1,
+            self.public / 'account' / 'dashboard' / 'index.html': 3,
+            self.public / 'book' / 'index.html': 1,
+        }
         for page in self.public.rglob('*.html'):
             parser = References(page.read_text(encoding='utf-8'))
-            if page == self.public / 'account' / 'index.html':
-                self.assertEqual(len(parser.forms), 1)
-                self.assertIn('data-demo-login', parser.forms[0])
-                self.assertEqual(parser.forms[0].get('action'), '#')
-            else:
-                self.assertEqual(parser.forms, [], str(page))
+            expected = allowed.get(page, 0)
+            self.assertEqual(len(parser.forms), expected, str(page))
+            for form in parser.forms:
+                self.assertIn('data-supabase-form', form)
+        for page in allowed:
+            html = page.read_text(encoding='utf-8')
+            self.assertIn('name="robots" content="noindex,nofollow"', html)
 
-    def test_no_database_credentials_or_customer_pages_published(self):
+    def test_static_customer_pages_contain_no_private_data_or_secret_keys(self):
         forbidden = {'.sqlite', '.db', '.py', '.xlsx', '.log'}
         for path in self.public.rglob('*'):
             if path.is_file():
                 self.assertNotIn(path.suffix, forbidden, str(path))
                 self.assertNotEqual(path.name, '.local-admin.txt')
         self.assertFalse((self.public / 'booking').exists())
-        self.assertIn('data-demo-page="admin"', (self.public / 'admin/index.html').read_text(encoding='utf-8'))
-        self.assertIn('data-demo-page="customer"', (self.public / 'account/dashboard/index.html').read_text(encoding='utf-8'))
+        dashboard = (self.public / 'account' / 'dashboard' / 'index.html').read_text(encoding='utf-8')
+        account = (self.public / 'account' / 'index.html').read_text(encoding='utf-8')
+        book = (self.public / 'book' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('data-customer-dashboard', dashboard)
+        self.assertIn('data-account-page', account)
+        self.assertIn('data-booking-form', book)
+        self.assertNotIn('data-demo-page="customer"', dashboard)
+        self.assertNotIn('sb_secret_', (self.public / 'static' / 'supabase-config.js').read_text(encoding='utf-8'))
+        self.assertNotIn('service_role', (self.public / 'static' / 'supabase-config.js').read_text(encoding='utf-8'))
+        self.assertNotIn('Maya', dashboard)
 
     def test_exported_pricing_matches_central_tariffs_and_has_responsive_tables(self):
         package=(self.public/'packages'/'index.html').read_text(encoding='utf-8')

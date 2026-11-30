@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/static/supabase-config.js" defer></script>
+<script src="/static/customer-app.js" defer></script>
+{% endblock %}
+{% block content %}
+<div class="container" data-customer-dashboard>
+  <div data-dashboard-auth-required hidden>
+    <div class="page-hero"><span class="eyebrow">YOUR CARE CORNER</span><h1>Sign in to see <span class="serif">your details.</span></h1><p>Use the secure email link sent to your inbox.</p><a class="button" href="/account/">Go to sign in ↗</a></div>
+  </div>
+  <div data-dashboard-protected hidden>
+    <div class="page-hero account-heading">
+      <div><span class="eyebrow">YOUR CARE CORNER</span><h1>Your pets. <span class="serif">Their good care days.</span></h1><p>Update your details, keep pet notes handy and follow appointment requests.</p></div>
+      <button class="button outline small" type="button" data-signout>Sign out</button>
+    </div>
+    <div class="page-content">
+      <p class="notice" data-dashboard-message role="status" aria-live="polite" hidden></p>
+      <div class="account-content">
+        <section>
+          <h2>Your details</h2>
+          <form class="form-card" data-profile-form data-supabase-form>
+            <label class="field"><span>Your name</span><input id="profile-name" type="text" maxlength="100" required autocomplete="name"></label>
+            <label class="field"><span>Phone number</span><input id="profile-phone" type="tel" maxlength="25" autocomplete="tel"></label>
+            <button class="button" type="submit">Save details</button>
+          </form>
+        </section>
+        <section>
+          <h2>Your care days</h2>
+          <div data-booking-list><p>Loading your requests…</p></div>
+          <p><a class="button" href="/book/">Request a grooming visit ↗</a></p>
+        </section>
+      </div>
+
+      <section class="admin-section">
+        <h2>Your companions</h2>
+        <div data-pet-list><p>Loading your pets…</p></div>
+        <details class="form-card">
+          <summary>Add a pet profile</summary>
+          <form data-pet-form data-supabase-form>
+            <div class="form-grid">
+              <label class="field"><span>Pet’s name *</span><input id="pet-name" maxlength="80" required></label>
+              <label class="field"><span>Dog or cat? *</span><select id="pet-species"><option value="dog">Dog</option><option value="cat">Cat</option></select></label>
+              <label class="field"><span>Breed, if known</span><input id="pet-breed" maxlength="100"></label>
+              <label class="field"><span>Coat type</span><select id="pet-coat"><option value="">Choose if known</option><option value="short">Short</option><option value="long">Long</option><option value="double">Double</option><option value="curly">Curly</option><option value="wire">Wire</option><option value="other">Other / unsure</option></select></label>
+              <label class="field"><span>Gender</span><select id="pet-gender"><option value="">Choose if known</option><option value="female">Female</option><option value="male">Male</option><option value="unknown">Prefer not to say</option></select></label>
+              <label class="field"><span>Date of birth, if known</span><input id="pet-date" type="date"></label>
+              <label class="field"><span>Approximate age</span><input id="pet-age" maxlength="40" placeholder="For example, about 3 years"></label>
+              <label class="field"><span>Weight in kg, if known</span><input id="pet-weight" type="number" min="0.1" max="200" step="0.1"></label>
+              <label class="field span-2"><span>Photo (JPG, PNG or WebP, up to 5 MB)</span><input id="pet-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <label class="field span-2"><span>Grooming preferences</span><textarea id="pet-instructions" maxlength="1200"></textarea></label>
+              <label class="field span-2"><span>Handling or behaviour notes</span><textarea id="pet-behaviour" maxlength="1200"></textarea></label>
+              <label class="field span-2"><span>Sensitivities or relevant care notes</span><textarea id="pet-sensitivities" maxlength="1200"></textarea></label>
+            </div>
+            <button class="button" type="submit">Save pet profile</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="admin-section">
+        <h2>Saved addresses</h2>
+        <div data-address-list><p>Loading your addresses…</p></div>
+        <details class="form-card">
+          <summary>Add a visit address</summary>
+          <form data-address-form data-supabase-form>
+            <div class="form-grid">
+              <label class="field"><span>Label</span><input id="address-label" maxlength="40" placeholder="Home"></label>
+              <label class="field"><span>Gurugram sector *</span><select id="address-sector" required><option value="69">Sector 69</option><option value="70">Sector 70</option><option value="71">Sector 71</option></select></label>
+              <label class="field span-2"><span>Address line 1 *</span><input id="address-line1" maxlength="200" required autocomplete="address-line1"></label>
+              <label class="field span-2"><span>Address line 2</span><input id="address-line2" maxlength="200" autocomplete="address-line2"></label>
+              <label class="field"><span>PIN code *</span><input id="address-pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code"></label>
+            </div>
+            <button class="button" type="submit">Save address</button>
+          </form>
+        </details>
+        <p class="fineprint">Tailvic currently serves Gurugram Sectors 69, 70 and 71. Visits and time requests are subject to team confirmation.</p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
