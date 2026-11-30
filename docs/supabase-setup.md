@@ -51,14 +51,12 @@ Local Auth email is captured by the local mail inbox; no customer email should
 be used for these tests. The CI run should execute these same migration and RLS
 checks before any production deployment.
 
-## Still needed before live customer data
+## Remaining launch requirements
 
-- A Tailvic Supabase project and its public URL/key configured in deployment.
-- Production email/SMTP sender, auth redirect confirmation, and tested delivery.
-- Business-confirmed slots, duration/buffers, and who manages them.
-- A privacy notice that accurately describes account, pet, photo, address, and
-  appointment data, its retention, and customer deletion requests.
-- Customer-facing Supabase auth, pet-profile, and booking screens wired to these
-  tables and tested end to end.
+- Configure and verify a production SMTP sender, then test magic-link delivery and return-to-booking behavior on `tailvic.in`.
+- Deploy the approved code through the existing protected/main-branch workflow and verify the live forms.
+- Review the privacy notice for account, pet, photo, address, and appointment data, including retention and customer data requests.
+- Confirm business hours, appointment length, travel buffers, and staff who can publish/manage slots. The site currently offers preferred-time requests only.
+- Run end-to-end tests for sign-up, returning sign-in, RLS ownership, pet-photo upload, profile/address persistence, request creation, and mobile/desktop layouts.
 
-Until those are complete, production must keep the existing contact-first flow.
+Until SMTP and live-flow checks are complete, do not invite customers to use sign-in or treat requests as confirmed bookings.
