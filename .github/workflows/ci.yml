@@ -43,11 +43,14 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build the publishable site
         run: python scripts/export_preview.py
-      - name: Set up Node.js for deployment
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Set up Node.js for browser checks
         uses: actions/setup-node@v6
         with:
           node-version: "24"
+      - name: Check customer browser JavaScript
+        run: |
+          node --check static/customer-app.js
+          node --check static/supabase-config.js
       - name: Install Vercel CLI
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
