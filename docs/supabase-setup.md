@@ -1,6 +1,8 @@
 # Supabase setup for Tailvic
 
-Status: foundation prepared; no Supabase project is connected yet.
+Status: Supabase project created and foundation migration applied. The browser client is wired on the customer pages; production email delivery and full live-flow verification remain outstanding.
+
+Project: `tailvic-production` (`nnagjufcyhfbbcjjyyfk`), Mumbai region (`ap-south-1`). The project URL and publishable key are in `static/supabase-config.js`. That file contains public-only client values; never add a secret/service-role key.
 
 This project will use Supabase Auth, Postgres with row-level security, and a
 private Storage bucket for pet photos. The customer website must use only the
@@ -25,31 +27,14 @@ New requests always start as **pending**. A customer cannot set the booking stat
 or price. A preferred time without a published slot is recorded as a request,
 not represented as confirmed availability. Payment is not part of this migration.
 
-## Create and configure the project
+## Project setup already completed
 
-1. Create a Supabase project for Tailvic. Choose a region nearest Gurugram from
-   the regions actually available in the dashboard. Keep the database password
-   in the password manager; it is not needed in website code.
-2. Apply `supabase/migrations/20261126160000_tailvic_booking_core.sql` through
-   the Supabase SQL editor or Supabase CLI. Do not run it against a project that
-   already has customer data without first inspecting its schema.
-3. In Authentication → URL Configuration, set the Site URL to
-   `https://tailvic.in` and add these exact redirect URLs:
-   `https://tailvic.in/account/`, `https://www.tailvic.in/account/`, and the
-   local development callback used by the app.
-4. Enable email sign-up and confirmation. The app can use email OTP/magic-link
-   authentication; production email delivery needs a verified sender and a
-   configured SMTP provider before customers rely on it.
-5. Confirm the `pet-photos` storage bucket is private and retain its 5 MB image
-   limit and JPEG, PNG, and WebP allowlist.
-6. Copy the project URL and publishable key from the Supabase project settings.
-   Add them as deployment environment variables. These are public client values;
-   security depends on the policies in the migration. Never add the secret key.
-7. Create the first Tailvic staff account through Supabase Auth, then assign
-   `app_metadata.tailvic_role = admin` through the trusted Supabase dashboard or
-   Admin API. Do not set this field from the customer browser.
-8. Publish real availability only after Tailvic confirms the working hours,
-   appointment length, buffers, and process for accepting/declining requests.
+1. The migration `supabase/migrations/20261126160000_tailvic_booking_core.sql` was applied in the Supabase SQL editor. Verification confirmed 22 tariff rows, RLS on six application tables, and one private photo bucket.
+2. Authentication Site URL is `https://tailvic.in`; redirect URLs include `https://tailvic.in/account/`, `https://www.tailvic.in/account/`, and `http://localhost:5000/account/`.
+3. The browser code uses only the public publishable key from `static/supabase-config.js`. RLS policies and the database triggers remain the security boundary. The service-role secret must never be exposed.
+4. `templates/preview_login.html`, `templates/customer_dashboard.html`, and `templates/preview_book.html` provide the static account, profile and request pages. `static/customer-app.js` uses Supabase Auth, PostgREST, and private Storage. New appointment requests are pending and save only a preferred time; no live slots are published.
+5. The project has not been configured with a custom production SMTP sender, and sign-in link delivery has not been tested end to end. Configure a verified sender with Supabase Auth → SMTP Settings, then test account creation, returning sign-in, and redirect on the deployed domain before inviting customers.
+6. Publish real availability only after Tailvic confirms the working hours, appointment length, buffers, and who can manage slots. Until slots are published, the booking page correctly labels the selected time as a request.
 
 ## Local verification
 
