@@ -48,8 +48,7 @@ supabase stop
 ```
 
 Local Auth email is captured by the local mail inbox; no customer email should
-be used for these tests. The CI run should execute these same migration and RLS
-checks before any production deployment.
+be used for these tests. CI runs these migration and RLS checks, the application suite, static export, and Node syntax checks for the customer browser files before production deployment.
 
 ## Remaining launch requirements
 
