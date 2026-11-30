@@ -155,7 +155,8 @@
         status.className = 'status';
         status.textContent = row.status === 'pending' ? 'Request sent · awaiting Tailvic' : row.status;
         const title = document.createElement('h3');
-        title.textContent = row.pet_name_snapshot + ' · ' + (packages[row.species] || []).find(item => item[0] === row.service_slug)?.[1];
+        const serviceName = row.service_slug === 'express-care' ? 'Express Care' : (((packages[row.species] || []).find(item => item[0] === row.service_slug) || [null, 'Grooming request'])[1]);
+        title.textContent = row.pet_name_snapshot + ' · ' + serviceName;
         const time = document.createElement('p');
         time.textContent = row.preferred_at ? new Date(row.preferred_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Time to be arranged';
         const ref = document.createElement('p');
@@ -326,7 +327,8 @@
         show(form, false);
         return;
       }
-      dateInput.min = new Date(Date.now() + 60000).toISOString().slice(0, 16);
+      const minimumLocalTime = new Date(Date.now() + 60000 - new Date().getTimezoneOffset() * 60000);
+      dateInput.min = minimumLocalTime.toISOString().slice(0, 16);
       refreshPet();
     };
     const refreshPet = () => {
