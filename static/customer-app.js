@@ -39,12 +39,11 @@
   };
   const fmt = paise => '₹' + (Number(paise) / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 });
   const nextPath = () => {
-    const candidate = new URLSearchParams(location.search).get('next') || '/account/dashboard/';
+    const query = new URLSearchParams(location.search).get('next');
+    let stored = '';
+    try { stored = sessionStorage.getItem('tailvic-account-next') || ''; } catch {}
+    const candidate = query || stored || '/account/dashboard/';
     return candidate.startsWith('/') && !candidate.startsWith('//') ? candidate : '/account/dashboard/';
-  };
-  const currentAccountUrl = () => {
-    const next = nextPath();
-    return location.origin + '/account/?next=' + encodeURIComponent(next);
   };
   const show = (node, value) => { if (node) node.hidden = !value; };
   const dbError = error => {
@@ -62,7 +61,11 @@
     const note = account.querySelector('[data-auth-message]');
     const session = signedIn().catch(() => null);
     session.then(value => {
-      if (value) location.replace('/account/dashboard/?next=' + encodeURIComponent(nextPath()));
+      if (value) {
+        const next = nextPath();
+        try { sessionStorage.removeItem('tailvic-account-next'); } catch {}
+        location.replace('/account/dashboard/?next=' + encodeURIComponent(next));
+      }
     });
     if (form) form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -72,11 +75,12 @@
       const name = clean(byId('auth-name').value);
       const phone = clean(byId('auth-phone').value);
       const email = clean(byId('auth-email').value).toLowerCase();
+      try { sessionStorage.setItem('tailvic-account-next', nextPath()); } catch {}
       try {
         const { error } = await client.auth.signInWithOtp({
           email,
           options: {
-            emailRedirectTo: currentAccountUrl(),
+            emailRedirectTo: location.origin + '/account/',
             shouldCreateUser: true,
             data: { full_name: name, phone }
           }
