@@ -60,7 +60,7 @@ def export():
                                 '<meta name="robots" content="noindex,nofollow">'
                                 '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
             if '<form' in html.lower():
-                forms = re.findall(r'<form\\b([^>]*)>', html, flags=re.I)
+                forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
                 if path not in ('/account/', '/account/dashboard/', '/book/') or any(
                     'data-supabase-form' not in attrs.lower() for attrs in forms
                 ):
