@@ -12,7 +12,7 @@ folders are not the operational baseline.
 - Customer sign-in and saved booking features are not available on the public site.
   Grooming visits are requested through WhatsApp and confirmed by the Tailvic team.
 - Do not store or publish login credentials. The static export must not include
-  Supabase browser scripts, account pages, customer forms, or private records.
+  Supabase browser scripts, account pages, server-side forms, or private records. The homepage may include a client-side WhatsApp draft handoff that saves no data.
 
 ## Make a requested change
 
