@@ -55,7 +55,7 @@ def export():
             html = re.sub(r'<button[^>]*data-cookie-open[^>]*>.*?</button>', '', html)
             html = html.replace('</head>', '<meta name="tailvic-preview" content="true">'
                                 '<meta name="robots" content="noindex,nofollow">'
-                                '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
+                                '</head>')
             if '<form' in html.lower():
                 forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
                 approved_whatsapp_form = (
@@ -71,7 +71,7 @@ def export():
             target.write_text(html, encoding='utf-8')
     shutil.rmtree(output / 'static', ignore_errors=True)
     for source in (ROOT / 'static').rglob('*'):
-        if source.is_file() and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
+        if source.is_file() and source.name != 'preview-notice.css' and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
             target = output / 'static' / source.relative_to(ROOT / 'static')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
