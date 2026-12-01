@@ -2,29 +2,40 @@
 {% block content %}
 <div class="container">
   <div class="page-hero">
-    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/services/">Grooming</a> / Book via WhatsApp</div>
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/packages/">Packages &amp; pricing</a> / Request a visit</div>
     <span class="eyebrow">A GOOD CARE DAY, PLANNED TOGETHER</span>
     <h1>Plan their visit <span class="serif">on WhatsApp.</span></h1>
-    <p>Tell us about your pet, the grooming package you have in mind, your sector, and a preferred day or time. Tailvic will confirm coverage, service scope, the complete quote, and availability with you.</p>
+    <p>Choose the grooming details you know. Tailvic confirms suitability, coverage, the complete quote and availability with you.</p>
   </div>
   <div class="page-content form-layout">
     <section class="form-card">
-      <h2>Message Tailvic</h2>
-      <p>At-home grooming is currently available in Gurugram Sectors 69, 70 and 71. Start a WhatsApp conversation to request a visit.</p>
-      <a class="button" href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20to%20arrange%20a%20grooming%20visit.%20My%20pet%20is%20a%20____.%20I%27m%20in%20Sector%20____.%20I%27m%20interested%20in%20____%20and%20prefer%20____." data-track="whatsapp_click" target="_blank" rel="noopener">Continue on WhatsApp ↗</a>
-      <p class="fineprint">There is no online account, appointment calendar, or payment on this website. A visit is only confirmed after Tailvic replies to you.</p>
+      <h2>Prepare your request</h2>
+      <p>At-home grooming is currently available in Gurugram Sectors 69, 70 and 71. No name, phone number or full address is collected by this page.</p>
+      <form data-whatsapp-request>
+        <label class="field" for="request-species"><span>Pet type</span><select id="request-species"><option value="dog">Dog</option><option value="cat">Cat</option></select></label>
+        <label class="field" for="request-package"><span>Package</span><select id="request-package" required></select></label>
+        <label class="field" for="request-size"><span id="size-label">Dog size</span><select id="request-size"><option value="">Not sure — please advise</option></select></label>
+        <p class="quote-live" aria-live="polite">Published package price: <strong id="request-price">Choose a package and size/coat</strong><br><small>Travel and applicable taxes are not included. Tailvic confirms the complete quote before agreeing a visit.</small></p>
+        <label class="field" for="request-sector"><span>Your sector</span><select id="request-sector" required><option value="">Choose one</option><option value="69">Sector 69</option><option value="70">Sector 70</option><option value="71">Sector 71</option><option value="other">Other / not sure</option></select></label>
+        <label class="field" for="request-time"><span>Preferred day or time <small>(optional)</small></span><input id="request-time" type="text" maxlength="80" placeholder="For example, Tuesday afternoon"></label>
+        <button class="button full" type="submit">Open WhatsApp request ↗</button>
+        <p class="fineprint">This prepares a message for you to review and send. Tailvic will verify the details and confirm the visit directly; this request is not an appointment.</p>
+        <noscript><p>To make a request, <a href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20to%20request%20a%20grooming%20visit.%20Please%20help%20me%20choose%20a%20package.">message Tailvic on WhatsApp</a> and include your pet type, package and sector.</p></noscript>
+        <p class="notice" id="request-status" role="status" aria-live="polite" hidden></p>
+        <a id="request-fallback" class="text-link" target="_blank" rel="noopener" hidden>Open the WhatsApp draft ↗</a>
+      </form>
     </section>
     <aside class="booking-aside">
-      <span class="eyebrow">WHAT TO SHARE</span>
-      <h2>A few details help us plan.</h2>
+      <span class="eyebrow">WHAT HAPPENS NEXT</span>
+      <h2>A request, then a conversation.</h2>
       <ul class="check-list">
-        <li>Dog or cat, and their name</li>
-        <li>Your sector and address area</li>
-        <li>The package you are considering</li>
-        <li>A day or time that may work</li>
+        <li>Your pet, package, size or coat and listed price are included when selected.</li>
+        <li>WhatsApp opens a draft; you review and send it yourself.</li>
+        <li>Tailvic confirms service scope, complete quote, coverage and availability.</li>
       </ul>
-      <p>We will discuss your pet’s needs, confirm the full quote, and agree a time directly with you.</p>
+      <p>A visit is confirmed only after Tailvic replies. For Express Care or an unknown size/coat, the package price is confirmed directly with Tailvic.</p>
     </aside>
   </div>
 </div>
+<script type="application/json" id="booking-catalog">{{ pricing|tojson }}</script>
 {% endblock %}
