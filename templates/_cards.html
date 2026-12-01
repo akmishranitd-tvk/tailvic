@@ -5,7 +5,7 @@
   <h3>{{ s.name }}</h3><p class="service-description">{{ s.description }}</p>
   <div class="price">{% if s.price is not none %}<span class="from">From</span><strong>{{ s.price|money }}</strong><span>/ visit</span>{% else %}<strong class="quote-price">Quote on request</strong>{% endif %}</div>
   <ul class="check-list">{% for item in s.includes[:2] %}<li>{{ item }}</li>{% endfor %}</ul>
-  <a class="button {{ 'cream' if s.featured else 'outline' }} full" href="/book/" data-track="whatsapp_click">Ask about {{ s.name }} <span aria-hidden="true">↗</span></a>
+  <a class="button {{ 'cream' if s.featured else 'outline' }} full" href="/book/?{% if s.species != 'both' %}pet={{ s.species }}&amp;{% endif %}package={{ s.slug }}" data-track="whatsapp_click">{% if s.species=='dog' %}Choose size &amp; request{% elif s.species=='cat' %}Choose coat &amp; request{% else %}Choose pet &amp; request{% endif %} <span aria-hidden="true">↗</span></a>
   <p class="fineprint">Travel and applicable taxes are confirmed in your complete quote.</p>
 </article>
 {% endmacro %}
