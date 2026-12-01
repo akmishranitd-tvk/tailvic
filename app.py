@@ -1,4 +1,4 @@
-"""Tailvic: Flask, SQLite, server-rendered public pages, first-party bookings and analytics."""
+"""Tailvic: build-time page renderer with local-only SQLite workflows and analytics."""
 import argparse
 import functools
 import hashlib
