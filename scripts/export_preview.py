@@ -55,7 +55,7 @@ def export():
                                 '<meta name="robots" content="noindex,nofollow">'
                                 '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
             if '<form' in html.lower():
-                forms = re.findall(r'<form\\b([^>]*)>', html, flags=re.I)
+                forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
                 approved_whatsapp_form = (
                     path == '/' and len(forms) == 1
                     and 'data-whatsapp-enquiry' in forms[0].lower()
