@@ -70,8 +70,8 @@ if(enquiryForm){
   status.hidden=false;
   status.textContent='Your draft is ready. Review it and tap Send in WhatsApp; if WhatsApp does not open, use the link below.';
   window.open(url,'_blank','noopener,noreferrer');
-  enquiryForm.querySelector('[type=submit]').disabled=false;
  });
+ enquiryForm.querySelector('[type=submit]').disabled=false;
 }
 
 })();
