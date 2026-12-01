@@ -12,8 +12,9 @@ Reviewed: 2026-12-01.
 
 The intended customer journey is package discovery followed by a WhatsApp
 message to arrange grooming. The team confirms coverage, service scope, quote
-and time directly. The website does not provide sign-in, pet profiles, online
-appointment booking, slots, payment, or email sign-in.
+and time directly. The homepage enquiry form prepares a WhatsApp draft and stores no data. The
+website does not provide sign-in, pet profiles, online appointment booking,
+slots, payment, or email sign-in.
 
 Current service coverage remains Gurugram Sectors 69, 70 and 71. Keep future
 veterinary and other services marked unavailable until the owner launches them.
