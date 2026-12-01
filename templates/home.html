@@ -24,17 +24,13 @@
 {% include '_home_steps.html' %}
 <section class="container section home-enquiry" id="enquiry">
   <div class="enquiry-intro"><span class="eyebrow">LET'S PLAN A GOOD CARE DAY</span><h2>Let's make your pet <span class="serif">feel their best.</span></h2><p>Tell us a little about your pet and our team will help you choose the right grooming service.</p><div class="coverage-note"><span class="coverage-icon" aria-hidden="true">⌖</span><div><strong>Where we visit</strong><p>At-home grooming is currently available in Gurugram Sectors 69, 70 & 71. Message us with your sector so we can confirm coverage.</p></div></div></div>
-  <form class="enquiry-form" data-whatsapp-enquiry>
-    <label class="field"><span>Your name *</span><input name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required></label>
-    <label class="field"><span>Mobile number *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{10,18}" title="Enter a valid phone number" required></label>
-    <label class="field"><span>Pet type *</span><select name="pet" required><option value="">Choose one</option><option>Dog</option><option>Cat</option></select></label>
-    <label class="field"><span>What would you like help with?</span><textarea name="message" rows="3" maxlength="700" placeholder="Package, coat or timing questions"></textarea></label>
-    <button class="button full" type="submit" disabled>Send enquiry on WhatsApp <span aria-hidden="true">↗</span></button>
-    <p class="fineprint">Your details are not saved on this website. WhatsApp opens with a draft for you to review and send.</p>
-    <p class="notice" id="enquiry-status" role="status" aria-live="polite" hidden></p>
-    <a id="whatsapp-fallback" class="text-link" target="_blank" rel="noopener" hidden>Open your WhatsApp draft ↗</a>
-    <noscript><p>Please use <a href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20help%20choosing%20a%20grooming%20service.">WhatsApp to contact Tailvic</a> to send an enquiry.</p></noscript>
-  </form>
+  <div class="enquiry-form enquiry-start">
+    <span class="eyebrow">A SIMPLE WHATSAPP REQUEST</span>
+    <h3>Choose a package and plan a visit.</h3>
+    <p>Select your pet, package, size or coat, and preferred timing. Tailvic will confirm suitability, coverage, the complete quote and availability.</p>
+    <a class="button full" href="/book/">Choose a package &amp; continue ↗</a>
+    <p class="fineprint">Your website selections are used only to prepare a WhatsApp draft. Review it and tap Send in WhatsApp. A request is not a confirmed appointment.</p>
+  </div>
 </section>
 <section class="container section faq-section" id="faq"><div class="faq-intro"><span class="eyebrow">BEFORE YOU MESSAGE US</span><h2>Good questions.<br><span class="serif">Clear answers.</span></h2><p>Learn what to expect before arranging a grooming visit.</p><a href="/faqs/" class="text-link">Read all FAQs ↗</a></div><div class="faq-list">{% for q,a in faqs[:6] %}<details><summary>{{ q }}<span aria-hidden="true">+</span></summary><p>{{ a }}</p></details>{% endfor %}</div></section>
 {% endblock %}
