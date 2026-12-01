@@ -65,3 +65,81 @@
  .home-final-cta h2{font-size:35px}
  .home-final-cta .hero-buttons{align-items:flex-start;flex-direction:column;gap:16px}
 }
+
+
+/* Compact, consistent customer-first layout */
+:root{--radius:18px}
+body{font-size:16px;line-height:1.6}
+.container{width:min(1140px,calc(100% - 48px))}
+.section{padding-block:64px}
+h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.12}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.5px}
+p{line-height:1.6}
+.button{font-size:14px;min-height:48px;gap:14px}
+.button.small{font-size:13px}
+.nav-wrap{width:min(1180px,calc(100% - 48px));height:78px}
+.site-header{position:sticky;top:0}
+.section-heading.centered{margin-bottom:28px}
+.section-heading.centered h2{margin-bottom:12px}
+.section-heading.centered p{font-size:15px}
+.hero{min-height:0;padding-block:54px}
+.hero h1{font-size:clamp(2.35rem,4.1vw,3.25rem);max-width:600px}
+.hero-copy>p{font-size:16px;line-height:1.6}
+.hero-assurances{font-size:13px}
+.home-benefits{padding-block:52px;background:#f7f4ed}
+.picture-benefit-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:left}
+.picture-benefit-grid article{padding:19px;background:#fffdf8;border:1px solid var(--line);border-radius:18px}
+.benefit-picture,.picture-benefit-grid article:nth-child(even) .benefit-picture{width:46px;height:46px;margin:0 0 15px;border-radius:14px;background:var(--sage);color:var(--caramel)}
+.benefit-picture svg{width:26px;height:26px;stroke-width:1.6}
+.picture-benefit-grid h3{font-size:18px;margin-bottom:8px}
+.picture-benefit-grid p{font-size:14px;line-height:1.5;margin:0}
+.services-section{padding-block:64px}
+.pet-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:0 auto 24px}
+.pet-choice{padding:0;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fffdf8;color:var(--ink);cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.pet-choice:hover,.pet-choice.active{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 26px #183f3612}
+.pet-choice img{width:100%;height:154px;object-fit:cover}
+.pet-choice-label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;padding:14px 17px}
+.pet-choice-label strong{font-size:17px;font-weight:650}
+.pet-choice-label small{grid-column:1;color:var(--muted);font-size:13px}
+.pet-choice-label>span{grid-column:2;grid-row:1/3;color:var(--caramel);font-size:22px}
+.services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-card{padding:21px;border-radius:18px;box-shadow:0 8px 28px #183f3608}
+.service-top{min-height:30px}
+.service-top .eyebrow{font-size:10px}
+.service-symbol{font-size:21px;width:38px;height:38px;display:grid;place-items:center;background:var(--sage);border-radius:13px;margin:5px 0 14px}
+.service-card h3{font-size:20px;margin-bottom:8px}
+.service-description{font-size:14px;line-height:1.5;margin-bottom:12px}
+.service-card .price{margin:0 0 12px}
+.service-card .check-list{margin:0 0 16px;padding-left:18px}
+.service-card .check-list li{font-size:13px;padding:2px 0}
+.service-card .button{margin-top:auto}
+.service-card .fineprint{font-size:12px;margin:10px 0 0}
+.service-bottom{margin-top:22px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.service-bottom p{margin:0;font-size:14px}.service-bottom a{font-weight:650}
+.journey-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.journey-grid article{padding:22px;border-radius:18px}.journey-grid article:nth-child(even){transform:none}
+.journey-top{margin-bottom:18px}.journey-number{font-size:34px}
+.journey-grid h3{font-size:19px;margin-bottom:8px}.journey-grid p{font-size:14px;line-height:1.5}
+.appointment-journey .section-heading p{font-size:15px}
+.faq-section{gap:48px;align-items:start}
+.faq-section h2{font-size:clamp(1.7rem,3vw,2.25rem)}
+.faq-section p{font-size:15px;line-height:1.55}
+.faq-list details{padding:16px 0}
+.faq-list summary{font-size:15px;line-height:1.45}
+.faq-list details p{font-size:14px;margin:12px 30px 0 0}
+.home-enquiry{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start;background:var(--sage);border-radius:20px;padding:clamp(24px,4.5vw,48px);margin-block:12px 64px}
+.enquiry-intro h2{max-width:430px;font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.enquiry-intro>p{max-width:410px;font-size:15px}
+.coverage-note{display:flex;gap:14px;align-items:flex-start;padding-top:18px;border-top:1px solid var(--line)}
+.coverage-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:#fffdf8;color:var(--caramel);font-size:23px}
+.coverage-note strong{font-size:14px}.coverage-note p{margin:4px 0 0;font-size:14px}
+.enquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:21px}
+.enquiry-form .field{display:flex;flex-direction:column;gap:6px}
+.enquiry-form .field>span{font-weight:650;font-size:13px}
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cdd6cb;border-radius:10px;background:white;color:var(--ink);font-size:15px}
+.enquiry-form textarea{resize:vertical;min-height:82px}
+.enquiry-form .field:nth-of-type(4),.enquiry-form .button,.enquiry-form .fineprint,.enquiry-form .notice,.enquiry-form .text-link{grid-column:1/-1}
+.enquiry-form .fineprint{font-size:12px;margin:0}.enquiry-form .notice{font-size:14px;margin:0}
+@media(max-width:820px){.container{width:min(calc(100% - 36px),700px)}.section{padding-block:48px}.nav-wrap{width:calc(100% - 36px);height:70px}.picture-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-enquiry{grid-template-columns:1fr;gap:25px;margin-bottom:46px}.faq-section{grid-template-columns:1fr;gap:22px}}
+@media(max-width:600px){body{font-size:15px}.container{width:calc(100% - 32px)}.section{padding-block:40px}.hero{padding-block:32px}.hero h1{font-size:clamp(32px,8.6vw,38px);line-height:1.12}.hero-assurances{font-size:12px;gap:8px 10px}.hero-assurances span+span:before{margin-right:10px}.picture-benefit-grid{grid-template-columns:1fr 1fr;gap:10px}.picture-benefit-grid article{padding:14px}.picture-benefit-grid h3{font-size:16px}.picture-benefit-grid p{font-size:13px}.services-section{padding-block:42px}.section-heading.centered{margin-bottom:20px}.section-heading.centered h2{font-size:27px}.pet-choice-grid{gap:10px;margin-bottom:17px}.pet-choice img{height:108px}.pet-choice-label{padding:11px 12px}.pet-choice-label strong{font-size:15px}.pet-choice-label small{font-size:11px}.services-grid{grid-template-columns:1fr;gap:12px}.service-card{padding:18px}.service-card .check-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}.service-bottom{align-items:flex-start;flex-direction:column;gap:10px}.journey-grid{grid-template-columns:1fr;gap:10px;margin:20px 0}.journey-grid article{padding:18px 20px 24px}.journey-top{margin-bottom:12px}.journey-number{font-size:29px}.home-enquiry{padding:22px 16px;border-radius:16px}.enquiry-form{grid-template-columns:1fr;padding:16px;gap:11px}.enquiry-form .field:nth-of-type(4),.enquiry-form .button,.enquiry-form .fineprint,.enquiry-form .notice,.enquiry-form .text-link{grid-column:auto}.faq-section h2{font-size:27px}.faq-list summary{font-size:14px}.faq-list details{padding:15px 0}}
