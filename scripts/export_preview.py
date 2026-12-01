@@ -35,18 +35,13 @@ def export():
 
         site.view_functions['book'] = lambda: render_template('preview_book.html', title='Request grooming | Tailvic')
         site.view_functions['careers'] = unavailable
-        site.view_functions['account'] = lambda: render_template('preview_login.html', title='Sign in | Tailvic')
-        site.view_functions['admin'] = lambda: render_template('preview_dashboard.html', title='Studio | Tailvic', demo_role='admin')
-        site.add_url_rule('/account/dashboard/', 'preview_customer', lambda: render_template(
-            'customer_dashboard.html', title='Your care corner | Tailvic'))
         client = site.test_client()
         sitemap = ElementTree.fromstring(client.get('/sitemap.xml').data)
         paths = {'/'}
         for node in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
             paths.add(urlsplit(node.text).path)
         paths.update('/' + name + '/' for name in POLICIES)
-        paths.update(('/membership/', '/account/', '/book/', '/careers/', '/admin/'))
-        paths.add('/account/dashboard/')
+        paths.update(('/membership/', '/book/', '/careers/'))
         for path in sorted(paths):
             response = client.get(path)
             if response.status_code != 200:
@@ -61,9 +56,13 @@ def export():
                                 '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
             if '<form' in html.lower():
                 forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
-                if path not in ('/account/', '/account/dashboard/', '/book/') or any(
-                    'data-supabase-form' not in attrs.lower() for attrs in forms
-                ):
+                approved_whatsapp_form = (
+                    path == '/' and len(forms) == 1
+                    and 'data-whatsapp-enquiry' in forms[0].lower()
+                    and 'action=' not in forms[0].lower()
+                    and 'method=' not in forms[0].lower()
+                )
+                if not approved_whatsapp_form:
                     raise RuntimeError(f'An unapproved live form must not be published: {path}')
             target = output / path.strip('/') / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)

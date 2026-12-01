@@ -1,6 +1,6 @@
 # Architecture and source map
 
-Last reviewed: 2026-11-20.
+Last reviewed: 2026-12-01.
 
 ## Production build
 
@@ -18,65 +18,39 @@ content.py + homepage_content.py + templates/ + static/
                   tailvic.in
 ```
 
-`scripts/export_preview.py` sets `TAILVIC_STATIC_EXPORT=1` before importing
-`create_app`. It creates an isolated temporary seeded database for public content
-and renders an allowlist of routes using the Flask test client. It never reads
-an existing customer database from `instance/`. Generated HTML and approved
-assets go into `public/`; the temporary database is discarded.
+The Flask application runs during the build to render public pages and is not a
+production application server. The exporter uses a temporary database and
+publishes no database, session key, private record, or server-side form handler.
+The customer booking page explains how to request a visit through WhatsApp;
+customers and Tailvic coordinate scope, quote and timing directly.
 
-The exporter replaces booking and careers handlers with contact information,
-and uses `templates/preview_login.html` / `preview_dashboard.html` for the fixed
-browser roles. File names containing "preview" are internal implementation
-names; the visible site has no demo notice or displayed login credentials.
+The public export contains no customer sign-in, account dashboard, Supabase
+browser SDK, SMTP flow, or server-side booking form. The homepage enquiry form
+uses browser JavaScript to create a WhatsApp draft; it sends no data to the site
+and stores nothing. The separate Supabase project and migration history are
+paused and not connected to the current site.
 
-Canonical URLs and CSRF meta tags are removed from exported HTML. The export
-adds the `tailvic-preview` meta marker to disable server-dependent analytics and
-cookie controls in `static/app.js`. It also keeps noindex robots directives.
-Search indexing is therefore currently disabled; changing SEO/indexing is a
-separate intentional task, not part of routine content edits.
+Canonical URLs and CSRF tokens are removed from exported pages. Search indexing
+is deliberately disabled by the export and Vercel response headers.
 
 ## Source map
 
 | Path | Responsibility |
 | --- | --- |
-| `app.py` | Build-time Flask application factory and routes; undeployed backend code |
-| `content.py` | Seed service menu, articles, policy and supporting content |
-| `pricing.py` | Single approved grooming tariff and size/coat lookup |
-| `homepage_content.py` | Homepage section data and breed/story visuals |
+| `app.py` | Build-time Flask application factory and local-only server routes |
+| `content.py` | Service menu, articles, policies and supporting content |
+| `pricing.py` | Approved grooming tariffs and size/coat lookup |
+| `homepage_content.py` | Homepage sections and image data |
 | `templates/base.html` | Shared page shell, navigation and footer |
-| `templates/home.html`, `_home_*.html` | Homepage and reusable homepage sections |
-| `templates/services.html` | Services, packages and service-detail pricing explanation |
-| `templates/_cards.html` | Shared service/article card macros |
-| `templates/preview_login.html`, `preview_dashboard.html` | Exported account experiences |
-| `static/style.css`, `home-refresh.css` | Shared styling and selected homepage design |
-| `static/app.js` | Navigation, service filters and progressive enhancement |
-| `static/demo-login.js`, `demo-login.css` | Fixed browser login and role-based presentation |
-| `static/images/`, `static/fonts/` | Committed images, fonts and font licence |
-| `scripts/export_preview.py` | Production static export and route/form checks |
-| `tests/test_app.py` | Flask/backend behaviour checks using disposable test data |
-| `tests/test_preview.py` | Exported references, forms and publication-boundary checks |
-| `.github/workflows/ci.yml` | Tests, build and production deployment |
-| `vercel.json` | Static build/output and response headers |
+| `templates/home.html`, `_home_*.html` | Homepage and reusable sections |
+| `templates/services.html` | Services and pricing |
+| `templates/preview_book.html` | WhatsApp booking instructions |
+| `static/style.css`, `home-refresh.css` | Shared responsive styles |
+| `static/app.js` | Navigation and service filters |
+| `scripts/export_preview.py` | Static export and publication checks |
+| `tests/test_app.py`, `tests/test_preview.py` | Application and generated-site checks |
+| `.github/workflows/ci.yml` | Validation and production deployment |
+| `vercel.json` | Static output and security/indexing headers |
 
-## What the deployed website does not run
-
-The Flask/SQLite backend code is not a production application server. Routes
-for registration, bookings, recruitment, payments and editing must not be
-presented as web capabilities merely because their source exists. Production
-publishes the generated public pages and approved assets only.
-
-Vercel receives the prebuilt static output, not a persistent SQLite service.
-See `docs/tasks.md` for the unfinished features and their dependencies.
-
-## Working boundaries
-
-Changing a source template or content seed requires rebuilding the export.
-The current website has no persistent admin content-editing capability. New public
-routes and asset types may require exporter changes and publication checks.
-Keep credentials, private routes and backend POST forms out of static output.
-
-Secure accounts or saved bookings require a backend, persistent storage and
-server-side authorization. Define that architecture and acceptance criteria
-before replacing the current browser-only roles. Avoid accidental framework or
-hosting changes just to modify a page.
-
+Supabase migration files are not included in the static output or current CI
+workflow. The external project, database and SMTP settings were not deleted.

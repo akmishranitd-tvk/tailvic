@@ -1,61 +1,29 @@
 {% extends 'base.html' %}
-{% block head %}
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="/static/supabase-config.js" defer></script>
-<script src="/static/customer-app.js" defer></script>
-{% endblock %}
 {% block content %}
-<div class="container" data-booking-form>
+<div class="container">
   <div class="page-hero">
-    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/services/">Grooming</a> / Request a visit</div>
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/services/">Grooming</a> / Book via WhatsApp</div>
     <span class="eyebrow">A GOOD CARE DAY, PLANNED TOGETHER</span>
-    <h1>Request a grooming <span class="serif">visit.</span></h1>
-    <p>Choose your pet, package and preferred time. Tailvic will review your request and confirm the full quote and visit details with you.</p>
+    <h1>Plan their visit <span class="serif">on WhatsApp.</span></h1>
+    <p>Tell us about your pet, the grooming package you have in mind, your sector, and a preferred day or time. Tailvic will confirm coverage, service scope, the complete quote, and availability with you.</p>
   </div>
   <div class="page-content form-layout">
-    <div class="form-card">
-      <div data-book-auth-required hidden>
-        <h2>Sign in to request a visit</h2>
-        <p>Your pet profiles and saved addresses are kept in your private care corner.</p>
-        <a class="button" href="/account/?next=/book/">Sign in or create an account ↗</a>
-      </div>
-      <p class="notice" data-book-prerequisite hidden></p>
-      <p class="notice" data-book-message role="status" aria-live="polite" hidden></p>
-      <form data-book-fields data-supabase-form hidden>
-        <fieldset>
-          <legend>01 · Choose your pet and grooming package</legend>
-          <div class="form-grid">
-            <label class="field span-2"><span>Pet *</span><select id="booking-pet" required></select></label>
-            <input id="booking-species" type="hidden">
-            <label class="field"><span>Dog size *</span><select id="booking-size" required><option value="small">Toy / Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="giant">Giant</option></select></label>
-            <label class="field"><span>Cat coat length *</span><select id="booking-coat" required><option value="short">Short coat</option><option value="long">Long coat</option></select></label>
-            <label class="field span-2"><span>Package *</span><select id="booking-service" required></select></label>
-          </div>
-          <p class="quote-live" aria-live="polite">Approved starting tariff: <strong id="booking-estimate">Choose your pet and package</strong><br><small>The final quote and service scope are confirmed by Tailvic before the visit. Express Care is quoted on request.</small></p>
-        </fieldset>
-        <fieldset>
-          <legend>02 · Request a preferred time</legend>
-          <label class="field"><span>Preferred date and time *</span><input id="booking-time" type="datetime-local" required><small>This is a request only. No live appointments are currently published, and your visit is not confirmed until Tailvic contacts you.</small></label>
-        </fieldset>
-        <fieldset>
-          <legend>03 · Choose a saved visit address</legend>
-          <label class="field"><span>Address in Gurugram Sectors 69, 70 or 71 *</span><select id="booking-address" required></select></label>
-          <label class="field"><span>Anything the care team should know?</span><textarea id="booking-notes" maxlength="1200" placeholder="Share handling preferences or relevant care notes."></textarea></label>
-        </fieldset>
-        <label class="checkbox-label"><input type="checkbox" required><span>I agree to the <a href="/terms/">service terms</a> and <a href="/privacy/">privacy notice</a>. I understand this sends a request, not a confirmed appointment.</span></label>
-        <button class="button full" type="submit">Send visit request ↗</button>
-        <p class="fineprint">No payment is taken here. The complete quote must be confirmed with Tailvic.</p>
-      </form>
-    </div>
+    <section class="form-card">
+      <h2>Message Tailvic</h2>
+      <p>At-home grooming is currently available in Gurugram Sectors 69, 70 and 71. Start a WhatsApp conversation to request a visit.</p>
+      <a class="button" href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20to%20arrange%20a%20grooming%20visit.%20My%20pet%20is%20a%20____.%20I%27m%20in%20Sector%20____.%20I%27m%20interested%20in%20____%20and%20prefer%20____." data-track="whatsapp_click" target="_blank" rel="noopener">Continue on WhatsApp ↗</a>
+      <p class="fineprint">There is no online account, appointment calendar, or payment on this website. A visit is only confirmed after Tailvic replies to you.</p>
+    </section>
     <aside class="booking-aside">
-      <span class="eyebrow">WHAT HAPPENS NEXT</span>
-      <h2>A request, then a conversation.</h2>
+      <span class="eyebrow">WHAT TO SHARE</span>
+      <h2>A few details help us plan.</h2>
       <ul class="check-list">
-        <li>Your request is saved privately to your account.</li>
-        <li>Tailvic reviews the selected package, pet details and preferred time.</li>
-        <li>The team confirms service scope, complete quote and whether the requested time works.</li>
+        <li>Dog or cat, and their name</li>
+        <li>Your sector and address area</li>
+        <li>The package you are considering</li>
+        <li>A day or time that may work</li>
       </ul>
-      <p>Need help first? <a href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20help%20with%20a%20grooming%20visit." target="_blank" rel="noopener">Message Tailvic on WhatsApp ↗</a></p>
+      <p>We will discuss your pet’s needs, confirm the full quote, and agree a time directly with you.</p>
     </aside>
   </div>
 </div>

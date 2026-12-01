@@ -359,7 +359,7 @@ class TailvicTests(unittest.TestCase):
 
     def test_homepage_refresh_has_no_fabricated_profiles_or_customer_stories(self):
         page=self.customer.get('/').get_data(as_text=True)
-        for text in ('A SIMPLE ENQUIRY','Gurugram Sectors 69, 70 & 71','At-home grooming is currently available in Sectors 69, 70 and 71'):
+        for text in ("LET'S PLAN A GOOD CARE DAY",'Gurugram Sectors 69, 70 & 71','At-home grooming is currently available in Gurugram Sectors 69, 70 & 71'):
             self.assertIn(text,page)
         for text in ('class="story-card"','Aanya · Grooming stylist','Illustrative team profile','These are not customer results','Book Now','reserve an available published slot'):
             self.assertNotIn(text,page)
@@ -377,15 +377,16 @@ class TailvicTests(unittest.TestCase):
         self.assertNotIn('home-vs-salon',page)
         self.assertNotIn('class="container final-wrap"',page)
         self.assertNotIn('Book a groom',page)
-        self.assertIn('Ask about grooming',page)
+        self.assertIn('Book via WhatsApp',page)
         self.assertNotIn('What changes when the appointment comes to you?',page)
         self.assertNotIn('Home grooming can be a good fit for many pets.',page)
         self.assertNotIn('your Gurgaon locality',page)
-        self.assertEqual(len(HOME_BENEFITS),3)
+        self.assertEqual(len(HOME_BENEFITS),4)
         self.assertEqual(len(WHY_TAILVIC),5)
         for benefit in HOME_BENEFITS:
-            self.assertLessEqual(len(benefit['title'].split()),2)
-            self.assertIn('images/'+benefit['image'],page)
+            self.assertLessEqual(len(benefit['title'].split()),4)
+            self.assertIn(benefit['title'],page)
+            self.assertIn('<svg',page)
         for item in HOME_BENEFITS:
             self.assertIn(item['copy'],page)
         self.assertNotIn('class="breed-section"',page)
