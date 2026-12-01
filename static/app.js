@@ -54,7 +54,7 @@ if(enquiryForm){
  enquiryForm.addEventListener('submit',event=>{
   event.preventDefault();
   if(!enquiryForm.reportValidity())return;
-  const digits=(phoneField.value||'').replace(/\\D/g,'');
+  const digits=(phoneField.value||'').replace(/\D/g,'');
   if(digits.length<10||digits.length>13){phoneField.setCustomValidity('Enter a valid mobile number.');phoneField.reportValidity();return;}
   const data=new FormData(enquiryForm);
   const lines=[
@@ -65,11 +65,12 @@ if(enquiryForm){
   ];
   const message=String(data.get('message')||'').trim();
   if(message)lines.push('Enquiry: '+message);
-  const url='https://wa.me/917485784578?'+new URLSearchParams({text:lines.join('\\n')}).toString();
+  const url='https://wa.me/917485784578?'+new URLSearchParams({text:lines.join('\n')}).toString();
   fallback.href=url;fallback.hidden=false;
   status.hidden=false;
   status.textContent='Your draft is ready. Review it and tap Send in WhatsApp; if WhatsApp does not open, use the link below.';
   window.open(url,'_blank','noopener,noreferrer');
+  enquiryForm.querySelector('[type=submit]').disabled=false;
  });
 }
 
