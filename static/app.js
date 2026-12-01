@@ -47,31 +47,66 @@ $$('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{const slots
 if($('#booking-form')){track('booking_start');const p=$('input[name="preferred"]');if(p){const local=new Date(Date.now()+330*60000).toISOString().slice(0,16);p.min=local;}}
 $$('[data-confirm]').forEach(b=>b.addEventListener('click',e=>{if(!confirm(b.dataset.confirm))e.preventDefault();}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const t=$('#toast');t.textContent='UPI ID copied';t.classList.add('visible');setTimeout(()=>t.classList.remove('visible'),2500);}catch{$('#toast').textContent='Please copy the UPI ID shown above.';$('#toast').classList.add('visible');}}));
-const enquiryForm=$('[data-whatsapp-enquiry]');
-if(enquiryForm){
- const status=$('#enquiry-status'),fallback=$('#whatsapp-fallback'),phoneField=enquiryForm.elements.phone;
- phoneField?.addEventListener('input',()=>phoneField.setCustomValidity(''));
- enquiryForm.addEventListener('submit',event=>{
+
+const requestForm=$('[data-whatsapp-request]');
+if(requestForm){
+ const catalog=JSON.parse($('#booking-catalog')?.textContent||'{}');
+ const pet=$('#request-species'),pkg=$('#request-package'),size=$('#request-size'),sector=$('#request-sector'),timing=$('#request-time');
+ const sizeLabel=$('#size-label'),priceLabel=$('#request-price'),status=$('#request-status'),fallback=$('#request-fallback');
+ const params=new URLSearchParams(location.search);
+ const requestedPet=params.get('pet'),requestedPackage=params.get('package');
+ if(['dog','cat'].includes(requestedPet))pet.value=requestedPet;
+ function fillPackages(preferred){
+  const isCat=pet.value==='cat',list=isCat?catalog.cat_packages:catalog.dog_packages;
+  const entries=[...(list||[]),['express-care','Express Care']];
+  pkg.replaceChildren(...entries.map(([value,label])=>new Option(label,value)));
+  if(entries.some(([value])=>value===preferred))pkg.value=preferred;
+ }
+ function fillSizes(preferred){
+  const isCat=pet.value==='cat',items=isCat?catalog.cat_coats:catalog.dog_sizes;
+  sizeLabel.textContent=isCat?'Cat coat length':'Dog size';
+  const options=[new Option('Not sure — please advise',''),...Object.entries(items||{}).map(([value,label])=>new Option(label,value))];
+  size.replaceChildren(...options);
+  if([...size.options].some(option=>option.value===preferred))size.value=preferred;
+ }
+ function currentPrice(){
+  const packageId=pkg.value,key=size.value;
+  if(packageId==='express-care')return null;
+  if(pet.value==='cat')return catalog.cat_prices?.[packageId]?.[key]??null;
+  return catalog.dog_prices?.[packageId]?.[key]??null;
+ }
+ function updatePrice(){
+  const amount=currentPrice();
+  if(pkg.value==='express-care')priceLabel.textContent='Quote on request';
+  else if(amount!=null)priceLabel.textContent=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount/100);
+  else priceLabel.textContent='Choose a size or coat to see the listed price';
+ }
+ fillPackages(requestedPackage);fillSizes(params.get(pet.value==='cat'?'coat':'size')||'');updatePrice();
+ pet.addEventListener('change',()=>{fillPackages('');fillSizes('');updatePrice();});
+ pkg.addEventListener('change',updatePrice);size.addEventListener('change',updatePrice);
+ requestForm.addEventListener('submit',event=>{
   event.preventDefault();
-  if(!enquiryForm.reportValidity())return;
-  const digits=(phoneField.value||'').replace(/\D/g,'');
-  if(digits.length<10||digits.length>13){phoneField.setCustomValidity('Enter a valid mobile number.');phoneField.reportValidity();return;}
-  const data=new FormData(enquiryForm);
+  if(!requestForm.reportValidity())return;
+  const animal=pet.options[pet.selectedIndex]?.textContent||'Pet';
+  const packageName=pkg.options[pkg.selectedIndex]?.textContent||'Grooming';
+  const sizeName=size.value?size.options[size.selectedIndex].textContent:'Not sure — please advise';
+  const amount=currentPrice();
+  const sectorText=sector.value==='other'?'Outside the listed sectors / not sure (please confirm coverage)':sector.options[sector.selectedIndex].textContent;
   const lines=[
-   'Hi Tailvic, I would like help choosing a grooming service.',
-   'Name: '+String(data.get('name')||'').trim(),
-   'Mobile: '+String(data.get('phone')||'').trim(),
-   'Pet type: '+String(data.get('pet')||'').trim()
+   'Hi Tailvic, I would like to request a grooming visit.',
+   'Pet type: '+animal,
+   'Package: '+packageName,
+   (pet.value==='cat'?'Coat length: ':'Dog size: ')+sizeName,
+   amount!=null?'Published package price: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount/100)+' (travel and applicable taxes excluded; please confirm the complete quote).':pkg.value==='express-care'?'Price: Quote on request; please confirm the scope and complete quote.':'Published package price: To be confirmed after size/coat is confirmed.',
+   'Sector: '+sectorText
   ];
-  const message=String(data.get('message')||'').trim();
-  if(message)lines.push('Enquiry: '+message);
+  const preferred=timing.value.trim();if(preferred)lines.push('Preferred day/time: '+preferred);
+  lines.push('This is a request only, not a confirmed appointment. Please confirm suitability, availability and the complete quote.');
   const url='https://wa.me/917485784578?'+new URLSearchParams({text:lines.join('\n')}).toString();
-  fallback.href=url;fallback.hidden=false;
-  status.hidden=false;
-  status.textContent='Your draft is ready. Review it and tap Send in WhatsApp; if WhatsApp does not open, use the link below.';
+  fallback.href=url;fallback.hidden=false;status.hidden=false;
+  status.textContent='Your draft is ready. Review it and tap Send in WhatsApp.';
   window.open(url,'_blank','noopener,noreferrer');
  });
- enquiryForm.querySelector('[type=submit]').disabled=false;
 }
 
 })();
