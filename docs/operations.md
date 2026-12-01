@@ -1,29 +1,31 @@
 # Development, deployment and recovery
 
-Last reviewed: 2026-11-20.
+Last reviewed: 2026-12-01.
 
 ## Normal edit-to-live workflow
 
 1. Fetch/pull the current branch and inspect uncommitted changes. Work from this
    repository and current deployed behaviour as the baseline.
-2. Implement the requested change and run relevant checks. Inspect the affected
-   pages and links; CI builds the deployable static output.
-3. If the owner requested deployment, commit and push to `main` according to
-   repository policy. Otherwise use a feature branch for review.
-4. Open https://github.com/akmishranitd-tvk/tailvic/actions and follow the run
-   for that exact commit. Wait until the deployment step succeeds.
-5. Verify the requested behaviour on https://tailvic.in/ and report evidence.
+2. Confirm business facts and record the implementation scope before changing
+   production code.
+3. Implement on a feature branch and open a pull request. Pull requests run
+   validation only and do not create production deployments.
+4. Obtain the owner's explicit production approval for the reviewed changes.
+   Only then merge the approved pull request into `main`; the main-branch
+   workflow deploys to production after checks pass.
+5. Follow the GitHub Actions run for that exact commit through the deployment
+   step, then verify the requested behavior on https://tailvic.in/.
+6. Report the tested commit, check results, deployment run and live behavior.
 
-The workflow is `Validate and deploy Tailvic` in `.github/workflows/ci.yml`.
-Pushes to `main` and manual runs selected on `main` deploy after checks pass.
-Pull requests targeting `main` run checks without production deployment or
-deployment credentials. Automatic PR preview deployments are not configured.
-Merging into `main` causes a production deployment. Branch protection and
-required-review rules have not been configured by this handover.
+The workflow is `Validate and deploy Tailvic` in
+`.github/workflows/ci.yml`. Pushes to `main` and manual runs selected on
+`main` deploy after checks pass. Pull requests targeting `main` run checks
+without production deployment or deployment credentials. Automatic PR preview
+deployments are not configured. Branch protection and required-review rules
+have not been configured by this handover.
 
-No additional deployment confirmation is needed when the owner explicitly asks
-to make a change and deploy it, unless repository policy or the actual operation
-requires it. A failed run or unavailable browser must be reported accurately.
+A merge into `main` causes production deployment. Do not merge or run a
+production deployment until the owner has explicitly approved it.
 
 ## Build environment
 
@@ -43,20 +45,20 @@ Do not add a second deployment trigger or replace the existing Vercel project.
 
 ## Live verification
 
-Check the changed page and one related navigation path. Homepage, `/services/`
-and `/account/` are useful baseline checks. Test interactive controls when
-affected. For layout changes, inspect a desktop width (for example 1440px) and
-a phone width (for example 390px), including overflow, menus and sticky buttons.
-`/static/phone-preview.html` is also an interactive phone-frame preview.
+Check the homepage, packages/pricing hub, booking request page and relevant
+service detail pages. Verify package-to-booking selections, the calculated
+size/coat price, the WhatsApp draft content, fallback link, and confirmation
+wording. A request must never be presented as a confirmed appointment.
 
-For account changes, exercise the relevant fixed role and sign-out in a fresh
-browser session. The account script uses session storage. Never enter real
-private records or passwords into these browser-only accounts.
+For layout changes, inspect desktop and phone widths, including overflow,
+navigation and sticky buttons. Check keyboard use, visible focus, labels, and
+contrast on affected screens. The internal phone-frame review source may be
+used locally, but internal preview/review wrappers are not part of production.
 
-Use browser screenshots when available. If only HTTP/content checks are
-possible, verify returned content as well as status and disclose the missing
-visual/interactive verification. A screenshot of an old cached tab is not
-deployment evidence. Confirm the Actions run corresponds to the intended SHA.
+The public website is a static export. A successful export or pull-request
+check is not evidence of a production deployment. After final approval and
+merge, confirm the Actions run corresponds to the intended SHA, then check the
+live site in a fresh browser session. Use screenshots when available.
 
 ## Secrets and access
 
