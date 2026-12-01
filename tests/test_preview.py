@@ -55,16 +55,19 @@ class PreviewTests(unittest.TestCase):
         for page in html_pages:
             content = page.read_text(encoding='utf-8')
             parser = References(content)
-            expected_forms = 1 if page == home else 0
+            expected_forms = 1 if page == book else 0
             self.assertEqual(len(parser.forms), expected_forms, str(page))
+            self.assertNotIn('/account/', content)
             if parser.forms:
-                self.assertIn('data-whatsapp-enquiry', parser.forms[0])
+                self.assertIn('data-whatsapp-request', parser.forms[0])
                 self.assertNotIn('action', parser.forms[0])
                 self.assertNotIn('method', parser.forms[0])
-            self.assertNotIn('/account/', content)
         book_html = book.read_text(encoding='utf-8')
-        self.assertIn('wa.me/917485784578', book_html)
-        self.assertIn('A visit is only confirmed after Tailvic replies', book_html)
+        self.assertIn('data-whatsapp-request', book_html)
+        self.assertIn('A visit is confirmed only after Tailvic replies', book_html)
+        self.assertIn('booking-catalog', book_html)
+        self.assertNotIn('Your name *', home.read_text(encoding='utf-8'))
+        self.assertNotIn('Mobile number *', home.read_text(encoding='utf-8'))
         for value in ('customer-app.js', 'demo-login.js', 'Sign in'):
             self.assertNotIn(value.lower(), all_html.lower(), value)
         for asset in ('supabase-config.js', 'customer-app.js', 'demo-login.js', 'demo-login.css'):
@@ -81,6 +84,16 @@ class PreviewTests(unittest.TestCase):
             content = page.read_text(encoding='utf-8')
             self.assertNotIn('sb_secret_', content)
             self.assertNotIn('service_role', content)
+
+    def test_export_hides_future_pages_and_internal_review_wrappers(self):
+        for path in ('services/index.html','membership/index.html','wellness/index.html'):
+            self.assertFalse((self.public/path).exists(), path)
+        for name in ('phone-preview.html','preview.html','review-mobile.html'):
+            self.assertFalse((self.public/'static'/name).exists(), name)
+        cfg=__import__('json').loads((ROOT/'vercel.json').read_text(encoding='utf-8'))
+        self.assertTrue(any(item['source']=='/services/' and item['destination']=='/packages/' for item in cfg.get('redirects',[])))
+        privacy=(self.public/'privacy'/'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('Groomer applicants can share',privacy)
 
     def test_exported_pricing_matches_central_tariffs_and_has_responsive_tables(self):
         package=(self.public/'packages'/'index.html').read_text(encoding='utf-8')
