@@ -16,6 +16,7 @@ os.environ['TAILVIC_STATIC_EXPORT'] = '1'
 from flask import render_template
 from app import create_app
 from content import POLICIES
+from pricing import pricing_tables
 
 
 def export():
@@ -33,7 +34,7 @@ def export():
                 body='Online booking and applications are currently unavailable. '
                      'Please contact Tailvic by phone or WhatsApp to speak with the team.')
 
-        site.view_functions['book'] = lambda: render_template('preview_book.html', title='Request grooming | Tailvic')
+        site.view_functions['book'] = lambda: render_template('preview_book.html', title='Request grooming | Tailvic', pricing=pricing_tables())
         site.view_functions['careers'] = unavailable
         client = site.test_client()
         sitemap = ElementTree.fromstring(client.get('/sitemap.xml').data)
@@ -41,7 +42,8 @@ def export():
         for node in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
             paths.add(urlsplit(node.text).path)
         paths.update('/' + name + '/' for name in POLICIES)
-        paths.update(('/membership/', '/book/', '/careers/'))
+        paths.update(('/book/', '/careers/'))
+        paths = {path for path in paths if path not in {'/services/', '/membership/', '/wellness/'}}
         for path in sorted(paths):
             response = client.get(path)
             if response.status_code != 200:
@@ -53,12 +55,12 @@ def export():
             html = re.sub(r'<button[^>]*data-cookie-open[^>]*>.*?</button>', '', html)
             html = html.replace('</head>', '<meta name="tailvic-preview" content="true">'
                                 '<meta name="robots" content="noindex,nofollow">'
-                                '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
+                                '</head>')
             if '<form' in html.lower():
                 forms = re.findall(r'<form\b([^>]*)>', html, flags=re.I)
                 approved_whatsapp_form = (
-                    path == '/' and len(forms) == 1
-                    and 'data-whatsapp-enquiry' in forms[0].lower()
+                    path == '/book/' and len(forms) == 1
+                    and 'data-whatsapp-request' in forms[0].lower()
                     and 'action=' not in forms[0].lower()
                     and 'method=' not in forms[0].lower()
                 )
@@ -69,12 +71,10 @@ def export():
             target.write_text(html, encoding='utf-8')
     shutil.rmtree(output / 'static', ignore_errors=True)
     for source in (ROOT / 'static').rglob('*'):
-        if source.is_file() and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
+        if source.is_file() and source.name != 'preview-notice.css' and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
             target = output / 'static' / source.relative_to(ROOT / 'static')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-    for name in ('phone-preview.html', 'preview.html', 'review-mobile.html'):
-        shutil.copy2(ROOT / 'static' / name, output / 'static' / name)
     (output / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
     (output / '404.html').write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">'

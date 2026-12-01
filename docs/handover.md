@@ -10,16 +10,17 @@ Reviewed: 2026-12-01.
 - Production output: static HTML, CSS, JavaScript, images and fonts built from
   Flask/Jinja templates.
 
-The intended customer journey is package discovery followed by a WhatsApp
-message to arrange grooming. The team confirms coverage, service scope, quote
-and time directly. The homepage enquiry form prepares a WhatsApp draft and stores no data. The
-website does not provide sign-in, pet profiles, online appointment booking,
-slots, payment, or email sign-in.
+The customer journey is package discovery, pet type and package selection,
+then a WhatsApp request. The request page calculates the approved dog-size or
+cat-coat price when those details are selected. It collects no name, phone
+number or full street address and saves no selection. It opens a WhatsApp draft
+for the customer to review and send. Tailvic confirms coverage, suitability,
+complete quote and availability directly; a request is not a confirmed visit.
 
-Current service coverage remains Gurugram Sectors 69, 70 and 71. Keep future
-veterinary and other services marked unavailable until the owner launches them.
-Do not create staff biographies, testimonials, before-and-after images, or
-unverified service claims.
+At-home dog and cat grooming is currently available in Gurugram Sectors 69, 70
+and 71. Membership and wellness pages are excluded from public production until
+those services are operational. Do not create staff biographies, testimonials,
+before-and-after images, or unverified service claims.
 
 ## Development and release
 
@@ -28,11 +29,14 @@ Change source templates/content/assets and the static exporter; do not edit
 generated `public/` output. Keep search indexing disabled unless the owner
 requests otherwise.
 
-GitHub Actions validates pull requests. Production deployment runs on pushes to
-`main` through the existing encrypted Vercel configuration. Follow the exact
-Actions run and verify the requested live content and interaction after a
-deployment. Layout changes require desktop and mobile inspection; report any
-visual verification that could not be completed.
+GitHub Actions validates pull requests. Pull requests do not deploy to
+production. Obtain the owner's explicit final approval before merging to
+`main`; pushes to `main` trigger the existing Vercel deployment. Follow the
+exact Actions run and verify the requested live content and interaction after
+an approved deployment.
 
-The separate Supabase project, database and SMTP settings are untouched and not
-used by the current public website.
+The public static export disables first-party analytics and omits internal
+review wrappers. Analytics and consent-related code remains in the repository
+for local/server dependencies and is not deleted by this change. The separate
+Supabase project, database and SMTP settings are untouched and not used by the
+current public website.

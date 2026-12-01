@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
+import re
 import sys
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -55,16 +56,30 @@ class PreviewTests(unittest.TestCase):
         for page in html_pages:
             content = page.read_text(encoding='utf-8')
             parser = References(content)
-            expected_forms = 1 if page == home else 0
+            expected_forms = 1 if page == book else 0
             self.assertEqual(len(parser.forms), expected_forms, str(page))
+            self.assertNotIn('/account/', content)
             if parser.forms:
-                self.assertIn('data-whatsapp-enquiry', parser.forms[0])
+                self.assertIn('data-whatsapp-request', parser.forms[0])
                 self.assertNotIn('action', parser.forms[0])
                 self.assertNotIn('method', parser.forms[0])
-            self.assertNotIn('/account/', content)
         book_html = book.read_text(encoding='utf-8')
-        self.assertIn('wa.me/917485784578', book_html)
-        self.assertIn('A visit is only confirmed after Tailvic replies', book_html)
+        self.assertIn('data-whatsapp-request', book_html)
+        self.assertIn('A visit is confirmed only after Tailvic replies', book_html)
+        self.assertIn('booking-catalog', book_html)
+        catalog_match=re.search(r'<script type="application/json" id="booking-catalog">(.*?)</script>',book_html,re.S)
+        self.assertIsNotNone(catalog_match)
+        catalog=__import__('json').loads(catalog_match.group(1))
+        self.assertEqual(catalog['dog_prices'],DOG_PRICES)
+        self.assertEqual(catalog['cat_prices'],CAT_PRICES)
+        for slug in DOG_PRICES:
+            self.assertIn('pet=dog&amp;package='+slug,all_html)
+        for slug in CAT_PRICES:
+            self.assertIn('pet=cat&amp;package='+slug,all_html)
+        self.assertIn('package=express-care',all_html)
+        self.assertIn('This is a request only, not a confirmed appointment.',(self.public/'static'/'app.js').read_text(encoding='utf-8'))
+        self.assertNotIn('Your name *', home.read_text(encoding='utf-8'))
+        self.assertNotIn('Mobile number *', home.read_text(encoding='utf-8'))
         for value in ('customer-app.js', 'demo-login.js', 'Sign in'):
             self.assertNotIn(value.lower(), all_html.lower(), value)
         for asset in ('supabase-config.js', 'customer-app.js', 'demo-login.js', 'demo-login.css'):
@@ -81,6 +96,18 @@ class PreviewTests(unittest.TestCase):
             content = page.read_text(encoding='utf-8')
             self.assertNotIn('sb_secret_', content)
             self.assertNotIn('service_role', content)
+
+    def test_export_hides_future_pages_and_internal_review_wrappers(self):
+        for path in ('services/index.html','membership/index.html','wellness/index.html'):
+            self.assertFalse((self.public/path).exists(), path)
+        for name in ('phone-preview.html','preview.html','review-mobile.html','preview-notice.css'):
+            self.assertFalse((self.public/'static'/name).exists(), name)
+        for page in self.public.rglob('*.html'):
+            self.assertNotIn('preview-notice.css', page.read_text(encoding='utf-8'))
+        cfg=__import__('json').loads((ROOT/'vercel.json').read_text(encoding='utf-8'))
+        self.assertTrue(any(item['source']=='/services/' and item['destination']=='/packages/' for item in cfg.get('redirects',[])))
+        privacy=(self.public/'privacy'/'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('Groomer applicants can share',privacy)
 
     def test_exported_pricing_matches_central_tariffs_and_has_responsive_tables(self):
         package=(self.public/'packages'/'index.html').read_text(encoding='utf-8')
