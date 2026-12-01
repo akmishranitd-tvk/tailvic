@@ -34,6 +34,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build the publishable site
         run: python scripts/export_preview.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Check public interaction script
+        run: node --check static/app.js
       - name: Install Vercel CLI
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
