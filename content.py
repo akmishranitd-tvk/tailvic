@@ -103,5 +103,3 @@ POLICIES = {
  'accessibility': ('Care should be easy to reach','We aim for readable text, keyboard navigation, visible focus, and accessible booking controls across screen sizes. If something prevents you from using the website, call +91 74857 84578 or email tailvic@gmail.com. Our team can help arrange an appointment by phone.'),
 }
 
-POLICIES['privacy']=(POLICIES['privacy'][0],POLICIES['privacy'][1]+'\nGroomer applicants can share contact details, location, professional experience, qualifications, an optional CV or portfolio link, and an introduction. These are stored privately for the Tailvic owner to review and contact the applicant about recruitment. They are not displayed in public profiles or used as customer testimonials. Contact tailvic@gmail.com to correct or request deletion of an application, quoting its reference. Do not submit identity documents or bank details through the careers form.')
-
