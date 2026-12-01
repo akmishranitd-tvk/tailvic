@@ -57,12 +57,14 @@ if(requestForm){
  const requestedPet=params.get('pet'),requestedPackage=params.get('package');
  if(['dog','cat'].includes(requestedPet))pet.value=requestedPet;
  function fillPackages(preferred){
+  if(!['dog','cat'].includes(pet.value)){pkg.replaceChildren(new Option('Choose a pet type first',''));return;}
   const isCat=pet.value==='cat',list=isCat?catalog.cat_packages:catalog.dog_packages;
   const entries=[...(list||[]),['express-care','Express Care']];
   pkg.replaceChildren(...entries.map(([value,label])=>new Option(label,value)));
   if(entries.some(([value])=>value===preferred))pkg.value=preferred;
  }
  function fillSizes(preferred){
+  if(!['dog','cat'].includes(pet.value)){sizeLabel.textContent='Dog size or cat coat length';size.replaceChildren(new Option('Choose a pet type first',''));return;}
   const isCat=pet.value==='cat',items=isCat?catalog.cat_coats:catalog.dog_sizes;
   sizeLabel.textContent=isCat?'Cat coat length':'Dog size';
   const options=[new Option('Not sure — please advise',''),...Object.entries(items||{}).map(([value,label])=>new Option(label,value))];
@@ -77,7 +79,8 @@ if(requestForm){
  }
  function updatePrice(){
   const amount=currentPrice();
-  if(pkg.value==='express-care')priceLabel.textContent='Quote on request';
+  if(!['dog','cat'].includes(pet.value))priceLabel.textContent='Choose a pet type first';
+  else if(pkg.value==='express-care')priceLabel.textContent='Quote on request';
   else if(amount!=null)priceLabel.textContent=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount/100);
   else priceLabel.textContent='Choose a size or coat to see the listed price';
  }
