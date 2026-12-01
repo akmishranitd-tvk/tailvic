@@ -12,9 +12,10 @@ Tailvic currently offers at-home dog and cat grooming in Gurugram Sectors 69,
 To request a grooming visit, they contact Tailvic through WhatsApp. The team
 confirms coverage, service scope, the complete quote and a suitable time directly.
 
-The public website does not offer customer sign-in, saved profiles, online
-appointment slots, or online payment. A WhatsApp message is a request, not a
-confirmed appointment.
+The homepage enquiry form prepares a WhatsApp draft in your browser; it does not
+send or save your details until you tap Send in WhatsApp. The public website does
+not offer customer sign-in, saved profiles, online appointment slots, or online
+payment. A WhatsApp message is a request, not a confirmed appointment.
 
 - Website: https://tailvic.in/
 - Grooming: https://tailvic.in/services/
