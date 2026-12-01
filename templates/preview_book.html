@@ -11,8 +11,8 @@
     <section class="form-card">
       <h2>Prepare your request</h2>
       <p>At-home grooming is currently available in Gurugram Sectors 69, 70 and 71. No name, phone number or full address is collected by this page.</p>
-      <form data-whatsapp-request>
-        <label class="field" for="request-species"><span>Pet type</span><select id="request-species"><option value="dog">Dog</option><option value="cat">Cat</option></select></label>
+      <form data-whatsapp-request onsubmit="return false;">
+        <label class="field" for="request-species"><span>Pet type</span><select id="request-species" required><option value="">Choose pet type</option><option value="dog">Dog</option><option value="cat">Cat</option></select></label>
         <label class="field" for="request-package"><span>Package</span><select id="request-package" required></select></label>
         <label class="field" for="request-size"><span id="size-label">Dog size</span><select id="request-size"><option value="">Not sure — please advise</option></select></label>
         <p class="quote-live" aria-live="polite">Published package price: <strong id="request-price">Choose a package and size/coat</strong><br><small>Travel and applicable taxes are not included. Tailvic confirms the complete quote before agreeing a visit.</small></p>
