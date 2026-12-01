@@ -55,7 +55,15 @@ def export():
                                 '<meta name="robots" content="noindex,nofollow">'
                                 '<link rel="stylesheet" href="/static/preview-notice.css"></head>')
             if '<form' in html.lower():
-                raise RuntimeError(f'An unapproved live form must not be published: {path}')
+                forms = re.findall(r'<form\\b([^>]*)>', html, flags=re.I)
+                approved_whatsapp_form = (
+                    path == '/' and len(forms) == 1
+                    and 'data-whatsapp-enquiry' in forms[0].lower()
+                    and 'action=' not in forms[0].lower()
+                    and 'method=' not in forms[0].lower()
+                )
+                if not approved_whatsapp_form:
+                    raise RuntimeError(f'An unapproved live form must not be published: {path}')
             target = output / path.strip('/') / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding='utf-8')
