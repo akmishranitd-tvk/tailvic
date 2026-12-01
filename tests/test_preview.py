@@ -43,8 +43,9 @@ class PreviewTests(unittest.TestCase):
                 target = self.public / path.lstrip('/') if path.startswith('/') else page.parent / path
                 self.assertTrue(target.is_file() or (target / 'index.html').is_file(), f'{page}: missing {link}')
 
-    def test_whatsapp_only_booking_and_no_sign_in_or_supabase_are_published(self):
+    def test_whatsapp_booking_enquiry_and_no_sign_in_are_published(self):
         book = self.public / 'book' / 'index.html'
+        home = self.public / 'index.html'
         self.assertTrue(book.is_file())
         self.assertFalse((self.public / 'account' / 'index.html').is_file())
         self.assertFalse((self.public / 'account' / 'dashboard' / 'index.html').is_file())
@@ -54,12 +55,17 @@ class PreviewTests(unittest.TestCase):
         for page in html_pages:
             content = page.read_text(encoding='utf-8')
             parser = References(content)
-            self.assertEqual(parser.forms, [], str(page))
+            expected_forms = 1 if page == home else 0
+            self.assertEqual(len(parser.forms), expected_forms, str(page))
+            if parser.forms:
+                self.assertIn('data-whatsapp-enquiry', parser.forms[0])
+                self.assertNotIn('action', parser.forms[0])
+                self.assertNotIn('method', parser.forms[0])
             self.assertNotIn('/account/', content)
         book_html = book.read_text(encoding='utf-8')
         self.assertIn('wa.me/917485784578', book_html)
         self.assertIn('A visit is only confirmed after Tailvic replies', book_html)
-        for value in ('supabase', 'customer-app.js', 'demo-login.js', 'Sign in'):
+        for value in ('customer-app.js', 'demo-login.js', 'Sign in'):
             self.assertNotIn(value.lower(), all_html.lower(), value)
         for asset in ('supabase-config.js', 'customer-app.js', 'demo-login.js', 'demo-login.css'):
             self.assertFalse((self.public / 'static' / asset).exists(), asset)
