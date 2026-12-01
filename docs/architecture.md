@@ -25,8 +25,10 @@ The customer booking page explains how to request a visit through WhatsApp;
 customers and Tailvic coordinate scope, quote and timing directly.
 
 The public export contains no customer sign-in, account dashboard, Supabase
-browser SDK, SMTP flow, or online booking form. The separate Supabase project
-and migration history are paused and not connected to the current site.
+browser SDK, SMTP flow, or server-side booking form. The homepage enquiry form
+uses browser JavaScript to create a WhatsApp draft; it sends no data to the site
+and stores nothing. The separate Supabase project and migration history are
+paused and not connected to the current site.
 
 Canonical URLs and CSRF tokens are removed from exported pages. Search indexing
 is deliberately disabled by the export and Vercel response headers.
