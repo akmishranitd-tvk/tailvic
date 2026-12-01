@@ -10,6 +10,8 @@ pending owner approval.
 - At-home grooming coverage is Gurugram Sectors 69, 70 and 71.
 - Customers request visits through WhatsApp. Tailvic confirms coverage, scope,
   quote and timing directly.
+- The homepage enquiry form creates a WhatsApp draft for the customer to review
+  and send. It saves no website-side enquiry data.
 - The website does not offer sign-in, customer profiles, online appointment
   slots, online booking submission, online payment, or email sign-in.
 - Veterinary and other future services remain unavailable until launched.
