@@ -47,5 +47,31 @@ $$('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{const slots
 if($('#booking-form')){track('booking_start');const p=$('input[name="preferred"]');if(p){const local=new Date(Date.now()+330*60000).toISOString().slice(0,16);p.min=local;}}
 $$('[data-confirm]').forEach(b=>b.addEventListener('click',e=>{if(!confirm(b.dataset.confirm))e.preventDefault();}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const t=$('#toast');t.textContent='UPI ID copied';t.classList.add('visible');setTimeout(()=>t.classList.remove('visible'),2500);}catch{$('#toast').textContent='Please copy the UPI ID shown above.';$('#toast').classList.add('visible');}}));
+const enquiryForm=$('[data-whatsapp-enquiry]');
+if(enquiryForm){
+ const status=$('#enquiry-status'),fallback=$('#whatsapp-fallback'),phoneField=enquiryForm.elements.phone;
+ phoneField?.addEventListener('input',()=>phoneField.setCustomValidity(''));
+ enquiryForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!enquiryForm.reportValidity())return;
+  const digits=(phoneField.value||'').replace(/\\D/g,'');
+  if(digits.length<10||digits.length>13){phoneField.setCustomValidity('Enter a valid mobile number.');phoneField.reportValidity();return;}
+  const data=new FormData(enquiryForm);
+  const lines=[
+   'Hi Tailvic, I would like help choosing a grooming service.',
+   'Name: '+String(data.get('name')||'').trim(),
+   'Mobile: '+String(data.get('phone')||'').trim(),
+   'Pet type: '+String(data.get('pet')||'').trim()
+  ];
+  const message=String(data.get('message')||'').trim();
+  if(message)lines.push('Enquiry: '+message);
+  const url='https://wa.me/917485784578?'+new URLSearchParams({text:lines.join('\\n')}).toString();
+  fallback.href=url;fallback.hidden=false;
+  status.hidden=false;
+  status.textContent='Your draft is ready. Review it and tap Send in WhatsApp; if WhatsApp does not open, use the link below.';
+  window.open(url,'_blank','noopener,noreferrer');
+ });
+}
+
 })();
 
