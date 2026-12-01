@@ -7,8 +7,9 @@ does not imply that a backend feature is available to customers.
 
 - Grooming is available in Gurugram Sectors 69, 70 and 71.
 - Customers view the approved package tariffs on the website.
-- Booking requests are made through WhatsApp. Tailvic confirms the service,
-  quote, coverage and timing directly with the customer.
+- The homepage enquiry form prepares a WhatsApp draft; the customer reviews and
+  sends it in WhatsApp. Tailvic confirms service, quote, coverage and timing
+  directly with the customer.
 - There is no customer sign-in, saved pet profile, online slot calendar,
   website-submitted booking, or website payment.
 - No email sign-in or SMTP delivery is used by the website.
@@ -22,8 +23,8 @@ does not imply that a backend feature is available to customers.
 - [ ] Search indexing remains disabled; change SEO directives only on request.
 - [ ] If online accounts or saved booking records are requested later, prepare
   an architecture and data-handling plan before activating any backend.
-- [ ] If a web enquiry form is requested, connect it to an approved monitored
-  destination. Never simulate successful submission.
+- [ ] Keep the homepage enquiry form as a WhatsApp handoff. Do not add a false
+  success state or collect enquiry details on the site.
 - [ ] Verify the exact Actions run and live site after any approved production
   deployment. Do not mark a task deployed based only on a successful build.
 
