@@ -88,8 +88,10 @@ class PreviewTests(unittest.TestCase):
     def test_export_hides_future_pages_and_internal_review_wrappers(self):
         for path in ('services/index.html','membership/index.html','wellness/index.html'):
             self.assertFalse((self.public/path).exists(), path)
-        for name in ('phone-preview.html','preview.html','review-mobile.html'):
+        for name in ('phone-preview.html','preview.html','review-mobile.html','preview-notice.css'):
             self.assertFalse((self.public/'static'/name).exists(), name)
+        for page in self.public.rglob('*.html'):
+            self.assertNotIn('preview-notice.css', page.read_text(encoding='utf-8'))
         cfg=__import__('json').loads((ROOT/'vercel.json').read_text(encoding='utf-8'))
         self.assertTrue(any(item['source']=='/services/' and item['destination']=='/packages/' for item in cfg.get('redirects',[])))
         privacy=(self.public/'privacy'/'index.html').read_text(encoding='utf-8')
