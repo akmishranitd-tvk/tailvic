@@ -66,6 +66,17 @@ class PreviewTests(unittest.TestCase):
         self.assertIn('data-whatsapp-request', book_html)
         self.assertIn('A visit is confirmed only after Tailvic replies', book_html)
         self.assertIn('booking-catalog', book_html)
+        catalog_match=re.search(r'<script type="application/json" id="booking-catalog">(.*?)</script>',book_html,re.S)
+        self.assertIsNotNone(catalog_match)
+        catalog=__import__('json').loads(catalog_match.group(1))
+        self.assertEqual(catalog['dog_prices'],DOG_PRICES)
+        self.assertEqual(catalog['cat_prices'],CAT_PRICES)
+        for slug in DOG_PRICES:
+            self.assertIn('pet=dog&amp;package='+slug,all_html)
+        for slug in CAT_PRICES:
+            self.assertIn('pet=cat&amp;package='+slug,all_html)
+        self.assertIn('package=express-care',all_html)
+        self.assertIn('This is a request only, not a confirmed appointment.',(self.public/'static'/'app.js').read_text(encoding='utf-8'))
         self.assertNotIn('Your name *', home.read_text(encoding='utf-8'))
         self.assertNotIn('Mobile number *', home.read_text(encoding='utf-8'))
         for value in ('customer-app.js', 'demo-login.js', 'Sign in'):
