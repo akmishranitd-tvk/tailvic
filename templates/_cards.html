@@ -4,10 +4,9 @@
   <div class="service-symbol" aria-hidden="true">{% if s.slug in ['bath-brush','hygiene-groom'] %}♧{% elif s.slug in ['full-groom','cat-full-coat-groom'] %}✂{% elif s.species=='cat' %}⌁{% else %}✧{% endif %}</div>
   <h3>{{ s.name }}</h3><p class="service-description">{{ s.description }}</p>
   <div class="price">{% if s.price is not none %}<span class="from">All-inclusive · from</span><strong>{{ s.price|money }}</strong><span>/ visit</span>{% else %}<strong class="quote-price">Quote on request</strong>{% endif %}</div>
-  <p class="duration">{{ s.duration }} · {% if s.species=='cat' %}priced by coat length{% else %}priced by dog size{% endif %}</p>
-  <ul class="check-list">{% for item in s.includes %}<li>{{ item }}</li>{% endfor %}</ul>
+  <p class="duration">{% if s.slug=='express-care' %}{{ s.duration }} · {% endif %}{% if s.species=='cat' %}Priced by coat length{% elif s.species=='dog' %}Priced by dog size{% else %}Choose a pet and package{% endif %}</p>
+  <details class="service-inclusions"><summary>What’s included <span aria-hidden="true">+</span></summary><ul class="check-list">{% for item in s.includes %}<li>{{ item }}</li>{% endfor %}</ul></details>
   <a class="button {{ 'cream' if s.featured else 'outline' }} full" href="/book/?{% if s.species != 'both' %}pet={{ s.species }}&amp;{% endif %}package={{ s.slug }}" data-track="whatsapp_click">{% if s.species=='dog' %}Choose size &amp; request{% elif s.species=='cat' %}Choose coat &amp; request{% else %}Choose pet &amp; request{% endif %} <span aria-hidden="true">↗</span></a>
-  <p class="fineprint">No travel charge. Suitability is confirmed for your pet before the visit.</p>
 </article>
 {% endmacro %}
 {% macro article_card(a) %}{% set journal_visuals={'choosing-a-dog-brush':breed_visuals['shih-tzu'],'introducing-your-cat-to-grooming':breed_visuals['persian-cat'],'prepare-for-home-grooming':breed_visuals['golden-retriever']} %}{% set visual=journal_visuals.get(a.slug,{'image':a.image,'alt':'Pet care at home'}) %}<article class="article-card"><a href="/care-guides/{{ a.slug }}/" class="article-image"><img src="{{ url_for('static',filename='images/'+visual.image) }}" alt="{{ visual.alt }}" width="640" height="440" loading="lazy"></a><div class="article-meta">{{ a.category }} <span>{{ a.minutes }} min read</span></div><h3><a href="/care-guides/{{ a.slug }}/">{{ a.title }}</a></h3><a class="text-link" href="/care-guides/{{ a.slug }}/">Read the guide <span aria-hidden="true">↗</span></a></article>{% endmacro %}

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='home-refresh.css') }}">
   {% block head %}{% endblock %}<script src="{{ url_for('static',filename='app.js') }}" defer></script>
 </head>
-<body>
+<body{% if request.path.startswith('/book') %} class="booking-page"{% endif %}>
 <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span class="live-dot"></span> At-home dog & cat grooming in Gurugram</div>
 <header class="site-header"><div class="nav-wrap">
