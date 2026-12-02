@@ -1,25 +1,25 @@
 {% extends 'base.html' %}{% from '_cards.html' import service_card with context %}
-{% block head %}<link rel="preload" as="image" href="{{ url_for('static',filename='images/hero.webp') }}">{% endblock %}
+{% block head %}<link rel="preload" as="image" href="{{ url_for('static',filename='images/hero-warm.png') }}">{% endblock %}
 {% block content %}
 <section class="hero container">
-  <div class="hero-copy">
+    <div class="hero-copy">
     <div class="location-pill"><span class="live-dot"></span> At-home dog & cat grooming · Gurugram</div>
     <h1>Thoughtful grooming,<br><span class="serif">right at home.</span></h1>
-    <p>Explore grooming for your dog or cat, then message Tailvic to discuss a visit, the complete quote and a time that works.</p>
+    <p>Gentle dog and cat grooming at home in Gurugram. Choose a package, see the all-inclusive tariff, and request a visit directly on WhatsApp.</p>
     <div class="hero-buttons"><a href="/book/" class="button" data-track="whatsapp_click">Book via WhatsApp <span aria-hidden="true">↗</span></a><a href="/packages/" class="text-link">See packages & prices <span aria-hidden="true">→</span></a></div>
     <div class="hero-assurances" aria-label="Service details"><span>Dogs & cats</span><span>Grooming at home</span><span>Visit confirmed by Tailvic</span></div>
   </div>
-  <div class="hero-art"><div class="hero-photo"><img src="{{ url_for('static',filename='images/hero.webp') }}" alt="A dog being gently brushed at home with their pet parent nearby" width="1536" height="1024" fetchpriority="high"></div><div class="photo-label"><span class="label-heart" aria-hidden="true">♡</span><div>Good care.<br><strong>Right at home.</strong></div></div></div>
+  <div class="hero-art"><div class="hero-photo"><img src="{{ url_for('static',filename='images/hero-warm.png') }}" alt="Illustrative scene of a relaxed dog being gently brushed at home" width="1536" height="1024" fetchpriority="high"></div><div class="photo-label"><span class="label-heart" aria-hidden="true">♡</span><div>Good care.<br><strong>Right at home.</strong></div></div></div>
 </section>
 {% include '_home_benefits.html' %}
 <section class="container section services-section" id="services">
   <div class="section-heading centered"><span class="eyebrow">GROOMING FOR DOGS & CATS</span><h2>Choose who needs <span class="serif">a little care.</span></h2><p>Pick dog or cat grooming to see suitable packages and starting prices.</p></div>
   <div class="pet-choice-grid" role="group" aria-label="Choose a pet type">
     <button class="pet-choice active" type="button" data-pet-filter="dog" aria-pressed="true"><img src="{{ url_for('static',filename='images/hero.webp') }}" alt="" width="640" height="420" loading="lazy"><span class="pet-choice-label"><strong>Dog grooming</strong><small>Packages priced by size</small><span aria-hidden="true">↗</span></span></button>
-    <button class="pet-choice" type="button" data-pet-filter="cat" aria-pressed="false"><img src="{{ url_for('static',filename='images/cat-warm.png') }}" alt="" width="640" height="420" loading="lazy"><span class="pet-choice-label"><strong>Cat grooming</strong><small>Packages priced by coat</small><span aria-hidden="true">↗</span></span></button>
+    <button class="pet-choice" type="button" data-pet-filter="cat" aria-pressed="false"><img src="{{ url_for('static',filename='images/cat-grooming.png') }}" alt="" width="640" height="420" loading="lazy"><span class="pet-choice-label"><strong>Cat grooming</strong><small>Packages priced by coat</small><span aria-hidden="true">↗</span></span></button>
   </div>
   <div class="services-grid" id="service-grid">{% for s in services %}{{ service_card(s) }}{% endfor %}</div>
-  <div class="service-bottom"><p>Not sure what suits your pet? <a href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20please%20help%20me%20choose%20a%20grooming%20package." data-track="whatsapp_click" target="_blank" rel="noopener">Ask us on WhatsApp ↗</a></p><a href="/packages/">Compare all packages & prices ↗</a></div>
+  <div class="service-bottom"><p>Not sure what suits your pet? <a href="https://wa.me/917607000184?text=Hi%20Tailvic%2C%20please%20help%20me%20choose%20a%20grooming%20package." data-track="whatsapp_click" target="_blank" rel="noopener">Ask us on WhatsApp ↗</a></p><a href="/packages/">Compare all packages & prices ↗</a></div>
 </section>
 {% include '_home_steps.html' %}
 <section class="container section home-enquiry" id="enquiry">

@@ -1,6 +1,6 @@
 # Unfinished work and follow-up
 
-Reviewed: 2026-12-01. Production is a static website. Code in the repository
+Reviewed: 2026-12-02. Production is a static website. Code in the repository
 does not imply that a backend feature is available to customers.
 
 ## Current customer journey
@@ -12,6 +12,13 @@ does not imply that a backend feature is available to customers.
   information is selected; Express Care and unknown size/coat remain quote-on-request.
 - The page prepares a WhatsApp draft without collecting a name, phone number or
   full street address. The customer reviews and sends the draft.
+- Published tariffs are all-inclusive; no travel charge is added. Dog prices
+  depend on size and cat prices on coat length. Suitability is discussed using
+  the pet's size, breed and coat, without a minimum or maximum size rule.
+- Visits are arranged seven days a week, within 8am–6pm, with six daily slots
+  and an average duration of about 60 minutes. The team confirms requested
+  availability; the website does not confirm an appointment.
+- The WhatsApp contact number is +91 76070 00184.
 - Tailvic confirms suitability, service scope, coverage, complete quote and
   availability. A message is a request, not a confirmed appointment.
 - There is no customer sign-in, saved pet profile, online slot calendar,
@@ -28,8 +35,8 @@ does not imply that a backend feature is available to customers.
 - [ ] Verify dog and cat price combinations and WhatsApp draft contents.
 - [ ] Continue preserving account, admin, booking and Supabase source paths
   until their dependencies and historical data usage are fully reviewed.
-- [ ] Review staff, qualifications, service inclusions, coverage, images and
-  policy claims with the owner before publishing new proof or promises.
+- [ ] Review the revised package inclusions and new illustrative imagery with
+  the owner as part of final pre-deployment review.
 - [ ] Search indexing remains disabled; change SEO directives only on request.
 - [ ] If online accounts or saved booking records are requested later, prepare
   an architecture and data-handling plan before activating any backend.

@@ -42,7 +42,8 @@ def export():
         for node in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
             paths.add(urlsplit(node.text).path)
         paths.update('/' + name + '/' for name in POLICIES)
-        paths.update(('/book/', '/careers/'))
+        paths.add('/book/')
+        paths.discard('/careers/')
         paths = {path for path in paths if path not in {'/services/', '/membership/', '/wellness/'}}
         for path in sorted(paths):
             response = client.get(path)
