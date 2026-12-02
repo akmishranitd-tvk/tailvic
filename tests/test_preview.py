@@ -53,6 +53,13 @@ class PreviewTests(unittest.TestCase):
         self.assertFalse((self.public / 'admin' / 'index.html').is_file())
         html_pages = list(self.public.rglob('*.html'))
         all_html = '\n'.join(page.read_text(encoding='utf-8') for page in html_pages)
+        self.assertIn('917607000184', all_html)
+        self.assertNotIn('917485784578', all_html)
+        self.assertFalse((self.public / 'careers' / 'index.html').exists())
+        self.assertTrue((self.public / 'static' / 'images' / 'hero-warm.png').is_file())
+        self.assertTrue((self.public / 'static' / 'images' / 'cat-grooming.png').is_file())
+        for page in html_pages:
+            self.assertIn('<meta name="robots" content="noindex', page.read_text(encoding='utf-8'))
         for page in html_pages:
             content = page.read_text(encoding='utf-8')
             parser = References(content)
@@ -67,6 +74,8 @@ class PreviewTests(unittest.TestCase):
         self.assertIn('data-whatsapp-request', book_html)
         self.assertIn('A visit is confirmed only after Tailvic replies', book_html)
         self.assertIn('booking-catalog', book_html)
+        self.assertIn('All-inclusive package price', book_html)
+        self.assertIn('no travel charge', (self.public / 'static' / 'app.js').read_text(encoding='utf-8'))
         catalog_match=re.search(r'<script type="application/json" id="booking-catalog">(.*?)</script>',book_html,re.S)
         self.assertIsNotNone(catalog_match)
         catalog=__import__('json').loads(catalog_match.group(1))

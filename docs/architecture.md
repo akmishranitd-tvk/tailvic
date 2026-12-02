@@ -1,6 +1,6 @@
 # Architecture and source map
 
-Last reviewed: 2026-12-01.
+Last reviewed: 2026-12-02.
 
 ## Production build
 

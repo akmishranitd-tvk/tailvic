@@ -95,18 +95,18 @@ if(requestForm){
   const packageName=pkg.options[pkg.selectedIndex]?.textContent||'Grooming';
   const sizeName=size.value?size.options[size.selectedIndex].textContent:'Not sure — please advise';
   const amount=currentPrice();
-  const sectorText=sector.value==='other'?'Outside the listed sectors / not sure (please confirm coverage)':sector.options[sector.selectedIndex].textContent;
+  const sectorText=sector.options[sector.selectedIndex].textContent;
   const lines=[
    'Hi Tailvic, I would like to request a grooming visit.',
    'Pet type: '+animal,
    'Package: '+packageName,
    (pet.value==='cat'?'Coat length: ':'Dog size: ')+sizeName,
-   amount!=null?'Published package price: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount/100)+' (travel and applicable taxes excluded; please confirm the complete quote).':pkg.value==='express-care'?'Price: Quote on request; please confirm the scope and complete quote.':'Published package price: To be confirmed after size/coat is confirmed.',
+   amount!=null?'All-inclusive package price: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount/100)+' (no travel charge).':pkg.value==='express-care'?'Price: Quote on request; please confirm the scope and quote.':'All-inclusive package price: To be confirmed after size/coat is confirmed.',
    'Sector: '+sectorText
   ];
   const preferred=timing.value.trim();if(preferred)lines.push('Preferred day/time: '+preferred);
-  lines.push('This is a request only, not a confirmed appointment. Please confirm suitability, availability and the complete quote.');
-  const url='https://wa.me/917485784578?'+new URLSearchParams({text:lines.join('\n')}).toString();
+  lines.push('This is a request only, not a confirmed appointment. Please confirm suitability and availability.');
+  const url='https://wa.me/917607000184?'+new URLSearchParams({text:lines.join('\n')}).toString();
   fallback.href=url;fallback.hidden=false;status.hidden=false;
   status.textContent='Your draft is ready. Review it and tap Send in WhatsApp.';
   window.open(url,'_blank','noopener,noreferrer');

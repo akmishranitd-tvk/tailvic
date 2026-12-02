@@ -359,7 +359,7 @@ class TailvicTests(unittest.TestCase):
 
     def test_homepage_refresh_has_no_fabricated_profiles_or_customer_stories(self):
         page=self.customer.get('/').get_data(as_text=True)
-        for text in ("LET'S PLAN A GOOD CARE DAY",'Gurugram Sectors 69, 70 & 71','At-home grooming is currently available in Gurugram Sectors 69, 70 & 71'):
+        for text in ('At-home grooming · Gurugram','Gurugram Sectors 69, 70 and 71','6 daily slots'):
             self.assertIn(text,page)
         for text in ('class="story-card"','Aanya · Grooming stylist','Illustrative team profile','These are not customer results','Book Now','reserve an available published slot'):
             self.assertNotIn(text,page)
@@ -378,17 +378,18 @@ class TailvicTests(unittest.TestCase):
         self.assertNotIn('class="container final-wrap"',page)
         self.assertNotIn('Book a groom',page)
         self.assertIn('Book via WhatsApp',page)
+        self.assertIn('Dog grooming',page)
+        self.assertIn('Cat grooming',page)
+        self.assertIn('A request is not a confirmed appointment.',page)
         self.assertNotIn('What changes when the appointment comes to you?',page)
         self.assertNotIn('Home grooming can be a good fit for many pets.',page)
         self.assertNotIn('your Gurgaon locality',page)
         self.assertEqual(len(HOME_BENEFITS),4)
         self.assertEqual(len(WHY_TAILVIC),5)
-        for benefit in HOME_BENEFITS:
-            self.assertLessEqual(len(benefit['title'].split()),4)
-            self.assertIn(benefit['title'],page)
-            self.assertIn('<svg',page)
-        for item in HOME_BENEFITS:
-            self.assertIn(item['copy'],page)
+        for image in ('dog-brush-editorial.jpg','cat-brush-editorial.jpg','home-grooming-setup.jpg'):
+            self.assertIn(image,page)
+        self.assertEqual(page.count('class="pet-choice"'),2)
+        self.assertNotIn('At-home visits',page)
         self.assertNotIn('class="breed-section"',page)
         self.assertNotIn('wellness-section',page)
         self.assertNotIn('future-section',page)

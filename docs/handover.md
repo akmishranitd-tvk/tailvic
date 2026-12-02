@@ -1,6 +1,6 @@
 # Tailvic website handover
 
-Reviewed: 2026-12-01.
+Reviewed: 2026-12-02.
 
 ## Production baseline
 
@@ -21,6 +21,13 @@ At-home dog and cat grooming is currently available in Gurugram Sectors 69, 70
 and 71. Membership and wellness pages are excluded from public production until
 those services are operational. Do not create staff biographies, testimonials,
 before-and-after images, or unverified service claims.
+
+The approved tariff is all-inclusive with no travel charge. Dog rates depend on
+size and cat rates on coat length. Suitability is discussed using size, breed and
+coat, without a minimum or maximum size rule. Visits are arranged 7 days a week
+within 8am–6pm, with six daily slots and an average duration of about 60 minutes.
+The current WhatsApp contact is +91 76070 00184. These requests remain subject
+to confirmation by Tailvic.
 
 ## Development and release
 

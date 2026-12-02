@@ -42,7 +42,8 @@ def export():
         for node in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
             paths.add(urlsplit(node.text).path)
         paths.update('/' + name + '/' for name in POLICIES)
-        paths.update(('/book/', '/careers/'))
+        paths.add('/book/')
+        paths.discard('/careers/')
         paths = {path for path in paths if path not in {'/services/', '/membership/', '/wellness/'}}
         for path in sorted(paths):
             response = client.get(path)
@@ -71,7 +72,7 @@ def export():
             target.write_text(html, encoding='utf-8')
     shutil.rmtree(output / 'static', ignore_errors=True)
     for source in (ROOT / 'static').rglob('*'):
-        if source.is_file() and source.name != 'preview-notice.css' and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
+        if source.is_file() and source.name != 'preview-notice.css' and source.suffix.lower() in {'.css', '.js', '.json', '.webp', '.png', '.jpg', '.jpeg', '.svg', '.ttf', '.woff', '.woff2', '.txt'}:
             target = output / 'static' / source.relative_to(ROOT / 'static')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)

@@ -10,10 +10,10 @@ BREED_VISUALS = {
 }
 
 PILLARS = [
- dict(icon='certificate',title='Professional expertise',copy='Training and relevant grooming credentials you can ask about.'),
- dict(icon='brush',title='Grooming, customized',copy='A service shaped around their coat, comfort, and your preferences.'),
- dict(icon='heart',title='Pets first. Always.',copy='Patient handling, room for breaks, and care at their pace.'),
- dict(icon='home',title='Comfort comes home',copy='Professional tools in the surroundings they already know.'),
+ dict(icon='certificate',title='Clear package choices',copy='Compare the listed inclusions before you request a visit.'),
+ dict(icon='brush',title='A considered fit',copy='Suitability is discussed around your pet’s size, breed and coat.'),
+ dict(icon='heart',title='Agree the service',copy='Confirm the grooming scope with Tailvic before work begins.'),
+ dict(icon='home',title='Grooming at home',copy='Share the suitable space and setup available for the visit.'),
 ]
 
 HOME_BENEFITS = [
@@ -25,8 +25,8 @@ HOME_BENEFITS = [
 
 WHY_TAILVIC = [
  dict(icon='calendar',title='Friendly first chat',copy='Tell us about your pet and preferred timing before a visit is agreed.'),
- dict(icon='heart',title='Comfort comes first',copy='Share what helps your pet settle, and make space for breaks.'),
- dict(icon='brush',title='Care that fits',copy='Talk through coat care and the finish you have in mind.'),
- dict(icon='home',title='In familiar surroundings',copy='At-home grooming keeps the visit close to the place they know.'),
- dict(icon='notes',title='Clear agreed scope',copy='Discuss the service and complete quote with the team before confirming.'),
+ dict(icon='heart',title='Suitability first',copy='Discuss your pet’s size, breed, coat and handling needs with Tailvic.'),
+ dict(icon='brush',title='Choose a package',copy='Compare package inclusions and select a starting point.'),
+ dict(icon='home',title='A home visit',copy='Grooming is arranged at your home in the listed Gurugram sectors.'),
+ dict(icon='notes',title='Clear agreed scope',copy='Discuss the service scope with the team before the visit is confirmed.'),
 ]

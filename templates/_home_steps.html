@@ -1,9 +1,10 @@
 {% from '_icons.html' import icon %}
 <section class="section appointment-journey" id="how-it-works"><div class="container">
-  <div class="section-heading centered"><span class="eyebrow">A SIMPLE ENQUIRY</span><h2>From first message<br><span class="serif">to a care plan.</span></h2><p>Tailvic arranges visits directly with you. There is no online calendar or instant booking.</p></div>
-  <div class="journey-grid">{% for number,symbol,title,copy in [('01','pet','Tell us about your pet','Share their species, coat, size, handling preferences, and your sector.'),('02','calendar','Review the plan and quote','The team checks coverage, discusses suitable care, timing and the complete quote with you.'),('03','home','Confirm before the visit','Once you agree the details, the team confirms the visit and preparation needs.')] %}
+  <div class="section-heading centered"><span class="eyebrow">THREE SIMPLE STEPS</span><h2>Plan a visit, <span class="serif">together.</span></h2><p>A direct WhatsApp request. Tailvic confirms after checking the details.</p></div>
+  <div class="journey-grid">{% for number,symbol,title,copy in [('01','pet','Tell us about your pet','Share their size, breed, coat and sector.'),('02','calendar','Agree the plan','Discuss a suitable package, quote and time.'),('03','home','Get confirmation','Tailvic confirms the visit and preparation details.')] %}
     <article><div class="journey-top"><span class="journey-number">{{ number }}</span><span class="journey-icon">{{ icon(symbol) }}</span></div><h3>{{ title }}</h3><p>{{ copy }}</p><span class="journey-arrow" aria-hidden="true">↗</span></article>
   {% endfor %}</div>
-  <div class="center"><a class="button" href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20I%27d%20like%20to%20ask%20about%20a%20grooming%20visit." data-track="whatsapp_click">Ask us about a visit ↗</a></div>
+  <p class="center availability-note">7 days a week · 8am–6pm · 6 daily slots · about 60 minutes on average</p>
+  <div class="center"><a class="button" href="https://wa.me/917607000184?text=Hi%20Tailvic%2C%20I%27d%20like%20to%20ask%20about%20a%20grooming%20visit." data-track="whatsapp_click">Ask us about a visit ↗</a></div>
 </div></section>
 

@@ -1,36 +1,28 @@
-{% extends 'base.html' %}{% from '_cards.html' import service_card with context %}
-{% block head %}<link rel="preload" as="image" href="{{ url_for('static',filename='images/hero.webp') }}">{% endblock %}
+{% extends 'base.html' %}
+{% block head %}<link rel="preload" as="image" href="{{ url_for('static',filename='images/hero-warm.png') }}">{% endblock %}
 {% block content %}
 <section class="hero container">
   <div class="hero-copy">
-    <div class="location-pill"><span class="live-dot"></span> At-home dog & cat grooming · Gurugram</div>
+    <div class="location-pill"><span class="live-dot"></span> At-home grooming · Gurugram</div>
     <h1>Thoughtful grooming,<br><span class="serif">right at home.</span></h1>
-    <p>Explore grooming for your dog or cat, then message Tailvic to discuss a visit, the complete quote and a time that works.</p>
-    <div class="hero-buttons"><a href="/book/" class="button" data-track="whatsapp_click">Book via WhatsApp <span aria-hidden="true">↗</span></a><a href="/packages/" class="text-link">See packages & prices <span aria-hidden="true">→</span></a></div>
-    <div class="hero-assurances" aria-label="Service details"><span>Dogs & cats</span><span>Grooming at home</span><span>Visit confirmed by Tailvic</span></div>
+    <p>Dog and cat grooming at home in Sectors 69, 70 and 71. Explore packages, then message Tailvic to request a visit.</p>
+    <div class="hero-buttons"><a href="#services" class="button">Explore grooming <span aria-hidden="true">↓</span></a><a href="/packages/" class="text-link">See all prices <span aria-hidden="true">→</span></a></div>
+    <div class="hero-assurances" aria-label="Service details"><span>7 days · 8am–6pm</span><span>No travel charge</span><span>Visit confirmed by Tailvic</span></div>
   </div>
-  <div class="hero-art"><div class="hero-photo"><img src="{{ url_for('static',filename='images/hero.webp') }}" alt="A dog being gently brushed at home with their pet parent nearby" width="1536" height="1024" fetchpriority="high"></div><div class="photo-label"><span class="label-heart" aria-hidden="true">♡</span><div>Good care.<br><strong>Right at home.</strong></div></div></div>
+  <div class="hero-art"><div class="hero-photo"><img src="{{ url_for('static',filename='images/hero-warm.png') }}" alt="Illustrative scene of a relaxed dog at home" width="1536" height="1024" fetchpriority="high"></div><div class="photo-label"><span class="label-heart" aria-hidden="true">♡</span><div>Good care.<br><strong>Right at home.</strong></div></div></div>
 </section>
-{% include '_home_benefits.html' %}
 <section class="container section services-section" id="services">
-  <div class="section-heading centered"><span class="eyebrow">GROOMING FOR DOGS & CATS</span><h2>Choose who needs <span class="serif">a little care.</span></h2><p>Pick dog or cat grooming to see suitable packages and starting prices.</p></div>
-  <div class="pet-choice-grid" role="group" aria-label="Choose a pet type">
-    <button class="pet-choice active" type="button" data-pet-filter="dog" aria-pressed="true"><img src="{{ url_for('static',filename='images/hero.webp') }}" alt="" width="640" height="420" loading="lazy"><span class="pet-choice-label"><strong>Dog grooming</strong><small>Packages priced by size</small><span aria-hidden="true">↗</span></span></button>
-    <button class="pet-choice" type="button" data-pet-filter="cat" aria-pressed="false"><img src="{{ url_for('static',filename='images/cat-warm.png') }}" alt="" width="640" height="420" loading="lazy"><span class="pet-choice-label"><strong>Cat grooming</strong><small>Packages priced by coat</small><span aria-hidden="true">↗</span></span></button>
+  <div class="section-heading centered"><span class="eyebrow">GROOMING FOR DOGS & CATS</span><h2>Who needs <span class="serif">a care day?</span></h2><p>Choose your pet to see packages and the full tariff.</p></div>
+  <div class="pet-choice-grid">
+    <a class="pet-choice" href="/services/dog-grooming/"><img src="{{ url_for('static',filename='images/dog-brush-editorial.jpg') }}" alt="Illustrative scene of a dog being gently brushed at home" width="1536" height="1024" loading="lazy"><span class="pet-choice-label"><strong>Dog grooming</strong><small>Packages priced by size</small><span aria-hidden="true">↗</span></span></a>
+    <a class="pet-choice" href="/services/cat-grooming/"><img src="{{ url_for('static',filename='images/cat-brush-editorial.jpg') }}" alt="Illustrative scene of a cat being gently brushed at home" width="1536" height="1024" loading="lazy"><span class="pet-choice-label"><strong>Cat grooming</strong><small>Packages priced by coat</small><span aria-hidden="true">↗</span></span></a>
   </div>
-  <div class="services-grid" id="service-grid">{% for s in services %}{{ service_card(s) }}{% endfor %}</div>
-  <div class="service-bottom"><p>Not sure what suits your pet? <a href="https://wa.me/917485784578?text=Hi%20Tailvic%2C%20please%20help%20me%20choose%20a%20grooming%20package." data-track="whatsapp_click" target="_blank" rel="noopener">Ask us on WhatsApp ↗</a></p><a href="/packages/">Compare all packages & prices ↗</a></div>
+  <div class="center"><a class="text-link" href="/packages/">Compare every package and price ↗</a></div>
 </section>
 {% include '_home_steps.html' %}
+{% include '_home_promise.html' %}
 <section class="container section home-enquiry" id="enquiry">
-  <div class="enquiry-intro"><span class="eyebrow">LET'S PLAN A GOOD CARE DAY</span><h2>Let's make your pet <span class="serif">feel their best.</span></h2><p>Tell us a little about your pet and our team will help you choose the right grooming service.</p><div class="coverage-note"><span class="coverage-icon" aria-hidden="true">⌖</span><div><strong>Where we visit</strong><p>At-home grooming is currently available in Gurugram Sectors 69, 70 & 71. Message us with your sector so we can confirm coverage.</p></div></div></div>
-  <div class="enquiry-form enquiry-start">
-    <span class="eyebrow">A SIMPLE WHATSAPP REQUEST</span>
-    <h3>Choose a package and plan a visit.</h3>
-    <p>Select your pet, package, size or coat, and preferred timing. Tailvic will confirm suitability, coverage, the complete quote and availability.</p>
-    <a class="button full" href="/book/">Choose a package &amp; continue ↗</a>
-    <p class="fineprint">Your website selections are used only to prepare a WhatsApp draft. Review it and tap Send in WhatsApp. A request is not a confirmed appointment.</p>
-  </div>
+  <div class="enquiry-intro"><span class="eyebrow">GURUGRAM · SECTORS 69, 70 & 71</span><h2>Let’s plan a <span class="serif">care day.</span></h2><p>Tell us about your pet and preferred timing. We’ll discuss suitability, scope and the complete quote.</p><a class="text-link" href="/faqs/">A few quick answers ↗</a></div>
+  <div class="enquiry-form enquiry-start"><span class="eyebrow">START ON WHATSAPP</span><h3>Send a visit request.</h3><p>Requests are confirmed by Tailvic after checking the details.</p><a class="button full" href="/book/">Choose a package &amp; continue ↗</a><p class="fineprint">A request is not a confirmed appointment.</p></div>
 </section>
-<section class="container section faq-section" id="faq"><div class="faq-intro"><span class="eyebrow">BEFORE YOU MESSAGE US</span><h2>Good questions.<br><span class="serif">Clear answers.</span></h2><p>Learn what to expect before arranging a grooming visit.</p><a href="/faqs/" class="text-link">Read all FAQs ↗</a></div><div class="faq-list">{% for q,a in faqs[:6] %}<details><summary>{{ q }}<span aria-hidden="true">+</span></summary><p>{{ a }}</p></details>{% endfor %}</div></section>
 {% endblock %}
