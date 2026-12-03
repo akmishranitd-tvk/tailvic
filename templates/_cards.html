@@ -5,7 +5,7 @@
   <h3>{{ s.name }}</h3><p class="service-description">{{ s.description }}</p>
   <div class="price">{% if s.price is not none %}<span class="from">All-inclusive · from</span><strong>{{ s.price|money }}</strong><span>/ visit</span>{% else %}<strong class="quote-price">Quote on request</strong>{% endif %}</div>
   <p class="duration">{% if s.slug=='express-care' %}{{ s.duration }} · {% endif %}{% if s.species=='cat' %}Priced by coat length{% elif s.species=='dog' %}Priced by dog size{% else %}Choose a pet and package{% endif %}</p>
-  <details class="service-inclusions"><summary>What’s included <span aria-hidden="true">+</span></summary><ul class="check-list">{% for item in s.includes %}<li>{{ item }}</li>{% endfor %}</ul></details>
+  <details class="service-inclusions"><summary>What’s included <span class="accordion-icon" aria-hidden="true"></span></summary><ul class="check-list">{% for item in s.includes %}<li>{{ item }}</li>{% endfor %}</ul></details>
   <a class="button {{ 'cream' if s.featured else 'outline' }} full" href="/book/?{% if s.species != 'both' %}pet={{ s.species }}&amp;{% endif %}package={{ s.slug }}" data-track="whatsapp_click">{% if s.species=='dog' %}Choose size &amp; request{% elif s.species=='cat' %}Choose coat &amp; request{% else %}Choose pet &amp; request{% endif %} <span aria-hidden="true">↗</span></a>
 </article>
 {% endmacro %}

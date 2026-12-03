@@ -135,5 +135,14 @@ class PreviewTests(unittest.TestCase):
         self.assertIn('.pricing-table-wrap{max-width:100%;overflow-x:auto',css)
 
 
+    def test_package_cards_have_collapsible_inclusions_and_clear_expanded_icon(self):
+        package=(self.public/'packages'/'index.html').read_text(encoding='utf-8')
+        self.assertIn('class="service-inclusions"',package)
+        self.assertIn('class="accordion-icon" aria-hidden="true"',package)
+        css=(self.public/'static'/'home-refresh.css').read_text(encoding='utf-8')
+        self.assertIn('.wide-services details[open] .accordion-icon::after{opacity:0}',css)
+        self.assertIn('.wide-services .service-inclusions .check-list{display:grid;grid-template-columns:1fr;',css)
+        self.assertNotIn('summary span{transform:rotate(45deg)',css)
+
 if __name__ == '__main__':
     unittest.main()
