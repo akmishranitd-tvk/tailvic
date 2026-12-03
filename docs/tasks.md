@@ -32,7 +32,7 @@ does not imply that a backend feature is available to customers.
 
 - [x] Refine package-card sizing, accordion state icon, inclusion-list spacing
   and tariff tables. Verified the local static preview at 1440, 1280, 768, 390
-  and 360 px; production deployment remains pending explicit approval.
+  and 360 px; production deployment follows passing CI.
 - [ ] Complete desktop/mobile visual QA, keyboard checks, contrast review and
   link/redirect verification for the approved package request flow.
 - [ ] Verify dog and cat price combinations and WhatsApp draft contents.

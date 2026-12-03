@@ -77,7 +77,7 @@
 .service-inclusions{border-top:1px solid var(--line);margin:14px 0 18px}
 .service-inclusions summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;list-style:none}
 .service-inclusions summary::-webkit-details-marker{display:none}
-.service-inclusions[open] summary span{transform:rotate(45deg)}
+
 .service-inclusions .check-list{padding-top:8px}
 .promise-list li>span{font-size:19px;line-height:1.4}
 .promise-list p{max-width:420px}
